@@ -13,6 +13,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# tools/gate.sh is a bash script (it also needs uv, git and POSIX paths); on the Windows runner
+# a bare `bash` is the WSL launcher, which is absent, so no test here could mean anything there.
+pytestmark = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="needs a POSIX bash: the local gate is a bash script (tools/gate.sh)",
+)
+
 
 @pytest.mark.slow
 def test_gate_reports_the_failing_step(tmp_path: Path) -> None:
@@ -51,6 +58,8 @@ def test_gate_reports_the_failing_step(tmp_path: Path) -> None:
 AT = "@"
 RELEASE_STEPS = [
     "pytest",
+    "pytest-3.14",
+    "pytest-3.15",
     "ruff",
     "format",
     "mypy",
@@ -430,3 +439,64 @@ def test_normal_mode_keeps_skips_and_the_old_lock_step(tmp_path: Path) -> None:
     assert "== uv-lock-unchanged: rc=0" in log
     for name in ("lock-delta", "build", "docs", "clean-tree", "members", "acceptance"):
         assert f"== {name}:" not in log
+
+
+# ---- the suite under the newer Pythons -------------------------------------------------------
+
+
+def _fake_uv(tmp: Path, *, has_python: bool) -> dict[str, str]:
+    """A `uv` that answers `python find` and records every `run` (its environment and arguments)."""
+    bin_dir = tmp / "fakebin"
+    bin_dir.mkdir(exist_ok=True)
+    uv = bin_dir / "uv"
+    uv.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = python ]; then exit ' + ("0" if has_python else "1") + " ; fi\n"
+        f'printf \'%s|%s\\n\' "$UV_PROJECT_ENVIRONMENT" "$*" >> "{tmp}/uv.calls"\n',
+        encoding="utf-8",
+    )
+    uv.chmod(0o755)
+    return {"PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}
+
+
+def test_the_newer_python_steps_follow_pytest_in_both_modes() -> None:
+    text = (ROOT / "tools" / "gate.sh").read_text(encoding="utf-8")
+    steps = re.findall(r"^step (\S+) ", text, flags=re.M)
+    assert steps[:3] == ["pytest", "pytest-3.14", "pytest-3.15"]
+    release_set = re.search(r'^RELEASE_SET="([^"]*)"', text, flags=re.M)
+    assert release_set and release_set.group(1).split()[:3] == steps[:3]
+    for name in ("NORMAL_ONLY", "RELEASE_ONLY"):
+        only = re.search(rf'^{name}="([^"]*)"', text, flags=re.M)
+        assert only and "pytest-3." not in only.group(1)  # they run in the pull-request gate too
+
+
+def test_a_newer_python_step_runs_the_suite_offline_in_its_own_environment(tmp_path: Path) -> None:
+    box = Sandbox(tmp_path)
+    box.install(keep=("pytest-3.14", "pytest-3.15"))
+    done = box.run(_fake_uv(tmp_path, has_python=True), release=False)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "== pytest-3.14: rc=0" in done.stdout and "== pytest-3.15: rc=0" in done.stdout
+    calls = (tmp_path / "uv.calls").read_text(encoding="utf-8").splitlines()
+    for version in ("3.14", "3.15"):
+        [call] = [c for c in calls if f"--python {version} " in c]
+        env_dir, args = call.split("|", 1)
+        assert Path(env_dir).name == f"venv-{version}" and not Path(env_dir).is_relative_to(
+            box.repo
+        )
+        assert args.startswith("run --offline --python")
+        assert args.endswith("pytest -q -W error -p no:cacheprovider")  # no coverage
+        assert "--cov" not in args
+
+
+def test_a_missing_newer_python_is_a_skip_in_normal_mode_and_a_failure_in_release(
+    tmp_path: Path,
+) -> None:
+    box = Sandbox(tmp_path)
+    box.install(keep=("pytest-3.14",))
+    fake = _fake_uv(tmp_path, has_python=False)
+    normal = box.run(fake, release=False)
+    assert normal.returncode == 0, normal.stdout + normal.stderr
+    assert "== pytest-3.14: skipped" in normal.stdout
+    release = box.run(fake)
+    assert release.returncode != 0, release.stdout
+    assert "GATE FAIL: pytest-3.14" in box.log_text()

@@ -18,6 +18,7 @@ LEAVES_OUT = {
     "test_allowed_signers",
     "test_changelog_date",
     "test_ci_never_publishes",
+    "test_ci_test_jobs",
     "test_docs_site",
     "test_export_public",
     "test_gate",
@@ -32,6 +33,7 @@ LEAVES_OUT = {
     "test_sdist_config",
     "test_smoke_dist",
     "test_version",
+    "test_wheelhouse",
 }
 
 

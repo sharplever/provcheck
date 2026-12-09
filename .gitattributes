@@ -1,0 +1,8 @@
+# Line endings are part of the bytes some tests and tools digest (uv.lock, the member lists,
+# the shell scripts), and a bash script with CRLF endings does not run. Text files are LF in the
+# working tree on every platform, whatever core.autocrlf says.
+* text=auto eol=lf
+*.sh text eol=lf
+uv.lock text eol=lf
+# CSV logs are kept byte for byte (two of them carry CRLF on purpose).
+*.csv -text

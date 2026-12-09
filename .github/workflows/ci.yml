@@ -26,6 +26,8 @@ env:
   # Tool pins, one place. Documented in CONTRIBUTING.md.
   GITLEAKS_VERSION: "8.30.1"
   GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  GITLEAKS_SHA256_DARWIN_ARM64: "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5"
+  GITLEAKS_SHA256_WINDOWS_X64: "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
   PIP_AUDIT: "pip-audit==2.10.1"
   CODESPELL: "codespell==2.4.3"
   ZIZMOR: "zizmor==1.32.0"
@@ -157,6 +159,48 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
+      # The export tests need gitleaks on PATH and fail on purpose without it (a missing
+      # scanner must not look like a clean scan).
+      - name: gitleaks on PATH for the export tests (pinned release, checksum verified)
+        run: |
+          bin="$RUNNER_TEMP/gitleaks-bin"
+          mkdir -p "$bin"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          case "$RUNNER_OS" in
+            Linux)
+              f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            macOS)
+              f="gitleaks_${GITLEAKS_VERSION}_darwin_arm64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_DARWIN_ARM64  $RUNNER_TEMP/$f" | shasum -a 256 -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            Windows)
+              f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
+              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+            *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
+          esac
+          echo "$bin" >> "$GITHUB_PATH"
+      # tools/export_public.sh runs zizmor offline (`uv tool run --offline`); cache the pinned
+      # release here so the export tests find it, as the lint job's `zizmor` step does.
+      - name: cache the pinned zizmor for the export tests
+        run: uv tool run "$ZIZMOR" --version
+      # The pinned-shellcheck tests need the binary and, beside it, the release tarball it came
+      # from; without PROVCHECK_SHELLCHECK they skip. Linux jobs only: the pin is a Linux x86-64
+      # release, and the macOS and Windows jobs run the file and CLI tests.
+      - name: pinned shellcheck for the shellcheck tests (release tarball, checksum verified)
+        run: |
+          tarball="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/$tarball"
+          echo "$SHELLCHECK_SHA256  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          "$RUNNER_TEMP/shellcheck" --version | grep -Fx "version: $SHELLCHECK_VERSION"
+          echo "PROVCHECK_SHELLCHECK=$RUNNER_TEMP/shellcheck" >> "$GITHUB_ENV"
       - run: uv run pytest --cov --cov-branch
 
   test-os:
@@ -176,6 +220,36 @@ jobs:
         with:
           python-version: "3.12"
       - run: uv sync --locked
+      # The export tests need gitleaks on PATH and fail on purpose without it (a missing
+      # scanner must not look like a clean scan).
+      - name: gitleaks on PATH for the export tests (pinned release, checksum verified)
+        run: |
+          bin="$RUNNER_TEMP/gitleaks-bin"
+          mkdir -p "$bin"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          case "$RUNNER_OS" in
+            Linux)
+              f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            macOS)
+              f="gitleaks_${GITLEAKS_VERSION}_darwin_arm64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_DARWIN_ARM64  $RUNNER_TEMP/$f" | shasum -a 256 -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            Windows)
+              f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
+              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+            *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
+          esac
+          echo "$bin" >> "$GITHUB_PATH"
+      # tools/export_public.sh runs zizmor offline (`uv tool run --offline`); cache the pinned
+      # release here so the export tests find it, as the lint job's `zizmor` step does.
+      - name: cache the pinned zizmor for the export tests
+        run: uv tool run "$ZIZMOR" --version
       - run: uv run pytest
 
   minimum-versions:
@@ -183,6 +257,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # The environment is not the one uv.lock describes: tests that compare with the lock skip.
+      PROVCHECK_UNLOCKED_ENV: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -197,6 +274,52 @@ jobs:
           uv pip install --resolution lowest-direct -e ".[schema]" --group test --group release
           -c ci/minimum-constraints.txt
       - run: uv run --no-sync python ci/check_floors.py ci/minimum-constraints.txt
+      # tests/test_gate.py runs the gate's docs step offline against the lock; this job installs
+      # the floors without the docs group, so cache the locked docs group in a side environment.
+      - name: cache the locked docs group for the gate's docs-step test
+        run: UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/docs-env" uv sync --locked --only-group docs
+      # The export tests need gitleaks on PATH and fail on purpose without it (a missing
+      # scanner must not look like a clean scan).
+      - name: gitleaks on PATH for the export tests (pinned release, checksum verified)
+        run: |
+          bin="$RUNNER_TEMP/gitleaks-bin"
+          mkdir -p "$bin"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          case "$RUNNER_OS" in
+            Linux)
+              f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            macOS)
+              f="gitleaks_${GITLEAKS_VERSION}_darwin_arm64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_DARWIN_ARM64  $RUNNER_TEMP/$f" | shasum -a 256 -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            Windows)
+              f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
+              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+            *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
+          esac
+          echo "$bin" >> "$GITHUB_PATH"
+      # tools/export_public.sh runs zizmor offline (`uv tool run --offline`); cache the pinned
+      # release here so the export tests find it, as the lint job's `zizmor` step does.
+      - name: cache the pinned zizmor for the export tests
+        run: uv tool run "$ZIZMOR" --version
+      # The pinned-shellcheck tests need the binary and, beside it, the release tarball it came
+      # from; without PROVCHECK_SHELLCHECK they skip. Linux jobs only: the pin is a Linux x86-64
+      # release, and the macOS and Windows jobs run the file and CLI tests.
+      - name: pinned shellcheck for the shellcheck tests (release tarball, checksum verified)
+        run: |
+          tarball="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/$tarball"
+          echo "$SHELLCHECK_SHA256  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          "$RUNNER_TEMP/shellcheck" --version | grep -Fx "version: $SHELLCHECK_VERSION"
+          echo "PROVCHECK_SHELLCHECK=$RUNNER_TEMP/shellcheck" >> "$GITHUB_ENV"
       - run: uv run --no-sync pytest
 
   fresh-resolution:
@@ -204,6 +327,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # The environment is not the one uv.lock describes: tests that compare with the lock skip.
+      PROVCHECK_UNLOCKED_ENV: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -213,6 +339,48 @@ jobs:
           python-version: "3.13"
       - run: rm uv.lock
       - run: uv sync
+      # The export tests need gitleaks on PATH and fail on purpose without it (a missing
+      # scanner must not look like a clean scan).
+      - name: gitleaks on PATH for the export tests (pinned release, checksum verified)
+        run: |
+          bin="$RUNNER_TEMP/gitleaks-bin"
+          mkdir -p "$bin"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          case "$RUNNER_OS" in
+            Linux)
+              f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            macOS)
+              f="gitleaks_${GITLEAKS_VERSION}_darwin_arm64.tar.gz"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_DARWIN_ARM64  $RUNNER_TEMP/$f" | shasum -a 256 -c -
+              tar -xzf "$RUNNER_TEMP/$f" -C "$bin" gitleaks ;;
+            Windows)
+              f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
+              curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
+              echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
+              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+            *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
+          esac
+          echo "$bin" >> "$GITHUB_PATH"
+      # tools/export_public.sh runs zizmor offline (`uv tool run --offline`); cache the pinned
+      # release here so the export tests find it, as the lint job's `zizmor` step does.
+      - name: cache the pinned zizmor for the export tests
+        run: uv tool run "$ZIZMOR" --version
+      # The pinned-shellcheck tests need the binary and, beside it, the release tarball it came
+      # from; without PROVCHECK_SHELLCHECK they skip. Linux jobs only: the pin is a Linux x86-64
+      # release, and the macOS and Windows jobs run the file and CLI tests.
+      - name: pinned shellcheck for the shellcheck tests (release tarball, checksum verified)
+        run: |
+          tarball="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/$tarball"
+          echo "$SHELLCHECK_SHA256  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          "$RUNNER_TEMP/shellcheck" --version | grep -Fx "version: $SHELLCHECK_VERSION"
+          echo "PROVCHECK_SHELLCHECK=$RUNNER_TEMP/shellcheck" >> "$GITHUB_ENV"
       - run: uv run pytest
 
   docs:

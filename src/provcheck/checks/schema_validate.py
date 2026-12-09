@@ -32,7 +32,9 @@ _SCHEMA_MAP_KEYWORDS = frozenset(
     {"properties", "patternProperties", "$defs", "definitions", "dependentSchemas"}
 )
 
-_MAX_DEPTH = 500  # nesting past this is "too deep" (as Python's own recursion limit would be)
+# Nesting past this is "too deep", for a schema and for an answer alike. A fixed number, so the
+# verdict does not depend on the Python version, the build or the stack size.
+MAX_DEPTH = 500
 
 # True/False for conforming or not; a string is the reason the call is unmeasurable.
 Validate = Callable[[object], bool | str]
@@ -50,7 +52,7 @@ def _dialects_ok(node: object, depth: int = 0) -> bool:
     is Draft 2020-12: a part read with another dialect's meaning could pass what it should
     not. Values of data keywords are instance data and are skipped; so are the names under
     `properties` and the like (a property may be called "$schema")."""
-    if depth > _MAX_DEPTH:
+    if depth > MAX_DEPTH:
         raise RecursionError
     if isinstance(node, list):
         return all(_dialects_ok(item, depth + 1) for item in node)

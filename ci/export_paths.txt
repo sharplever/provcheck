@@ -1,3 +1,4 @@
+.gitattributes
 .github/ISSUE_TEMPLATE/bug.yml
 .github/allowed_signers
 .github/dependabot.yml
@@ -28,6 +29,7 @@ ci/minimum-constraints.txt
 ci/release_notes.py
 ci/smoke_dist.sh
 ci/smoke_paid_refused.py
+ci/wheelhouse.py
 docs/check.md
 docs/design.md
 docs/index.md
@@ -139,6 +141,7 @@ tests/test_catalogue.py
 tests/test_changelog_date.py
 tests/test_checks.py
 tests/test_ci_never_publishes.py
+tests/test_ci_test_jobs.py
 tests/test_cli_check.py
 tests/test_cli_probe.py
 tests/test_cli_usage.py
@@ -177,6 +180,7 @@ tests/test_version.py
 tests/test_watch_diff.py
 tests/test_watch_run.py
 tests/test_watch_state.py
+tests/test_wheelhouse.py
 tests/vectors/envelope-1.0.0/check.json
 tests/vectors/envelope-1.0.0/report.json
 tests/vectors/envelope-1.0.0/select.json

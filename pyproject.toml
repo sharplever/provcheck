@@ -96,6 +96,7 @@ exclude = [
     "tests/test_allowed_signers.py",
     "tests/test_changelog_date.py",
     "tests/test_ci_never_publishes.py",
+    "tests/test_ci_test_jobs.py",
     "tests/test_docs_site.py",
     "tests/test_export_public.py",
     "tests/test_gate.py",
@@ -110,6 +111,7 @@ exclude = [
     "tests/test_sdist_config.py",
     "tests/test_smoke_dist.py",
     "tests/test_version.py",
+    "tests/test_wheelhouse.py",
 ]
 
 [tool.hatch.build.targets.wheel]

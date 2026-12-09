@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -50,8 +51,34 @@ def _ci_step_run(name_prefix: str) -> str:
 def binary() -> Path:
     path = os.environ.get("PROVCHECK_SHELLCHECK")
     if not path:
-        pytest.skip("PROVCHECK_SHELLCHECK is not set")
+        pytest.skip(
+            "PROVCHECK_SHELLCHECK is not set: the pinned shellcheck is a Linux x86-64 release; "
+            "the Linux CI jobs and the local gate set it, the macOS and Windows jobs do not"
+        )
     return Path(path)
+
+
+def _jobs() -> dict[str, str]:
+    """The text of each job of ci.yml, by job id (text parse, as above)."""
+    text = CI.read_text(encoding="utf-8")
+    body = text[text.index("\njobs:\n") :]
+    parts = re.split(r"^  ([a-z][a-z-]*):\n", body, flags=re.MULTILINE)
+    return dict(zip(parts[1::2], parts[2::2], strict=True))
+
+
+def test_every_linux_job_that_runs_pytest_sets_up_the_pinned_shellcheck() -> None:
+    """Without PROVCHECK_SHELLCHECK the six binary tests skip, and a skip hides a regression."""
+    linux = {
+        name: body
+        for name, body in _jobs().items()
+        if "runs-on: ubuntu-latest" in body and re.search(r"run: uv run .*pytest", body)
+    }
+    assert {"test", "minimum-versions", "fresh-resolution"} <= set(linux)
+    for name, body in linux.items():
+        assert "SHELLCHECK_SHA256" in body and "sha256sum -c -" in body, name
+        assert 'PROVCHECK_SHELLCHECK=$RUNNER_TEMP/shellcheck" >> "$GITHUB_ENV"' in body, name
+        # The tarball stays beside the binary: the replay tests look for it there.
+        assert '-C "$RUNNER_TEMP" --strip-components=1' in body, name
 
 
 def _scratch_repo(tmp_path: Path, planted: bool) -> Path:
@@ -198,6 +225,10 @@ def test_the_gate_step_uses_the_env_binary_and_checks_its_version(
     assert f"pinned {version}" in out_log.read_text(encoding="utf-8")
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="needs a POSIX bash: it runs the bash script tools/gate.sh",
+)
 def test_a_missing_shellcheck_binary_is_a_skip_in_the_gate(tmp_path: Path) -> None:
     repo = _scratch_repo(tmp_path, planted=True)
     out_log = tmp_path / "gate.log"

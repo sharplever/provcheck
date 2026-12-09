@@ -6,15 +6,18 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from pydantic import ValidationError
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from provcheck import api
+from provcheck.core.aggregate import KeyResult
 from provcheck.envelope import (
     NOTICE,
     SCHEMA_VERSION,
     CheckEnvelope,
     CompletionStatus,
     ProbeEnvelope,
+    PublicRun,
+    Run,
     read_envelope,
 )
 from provcheck.errors import InputError, ToolError
@@ -369,3 +372,25 @@ def test_reader_maps_an_unknown_probe_label_to_the_cautious_public_one(tmp_path:
     back = read_envelope(_write(tmp_path, data))
     assert isinstance(back, ProbeEnvelope)
     assert back.payload.label == "public probe: special-casing possible"
+
+
+@pytest.mark.parametrize(
+    ("model", "field", "value", "expected"),
+    [
+        (Run, "thresholds", {"n_min": 8, "confidence": 0.95}, b'{"n_min":8,"confidence":0.95}'),
+        (
+            PublicRun,
+            "thresholds",
+            {"n_min": 8, "confidence": 0.95},
+            b'{"n_min":8,"confidence":0.95}',
+        ),
+        (KeyResult, "info_summary", {"n": 12, "m": 0.5, "x": None}, b'{"n":12,"m":0.5,"x":null}'),
+    ],
+)
+def test_whole_numbers_serialise_as_integers(
+    model: type[BaseModel], field: str, value: dict[str, Any], expected: bytes
+) -> None:
+    """A number map with whole values must print them without a decimal point whatever the
+    pydantic release: older ones wrote an integer as `2.0` when the union listed float first."""
+    annotation = model.model_fields[field].annotation
+    assert TypeAdapter(annotation).dump_json(value) == expected

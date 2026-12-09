@@ -31,8 +31,38 @@ def _reject_constant(name: str) -> NoReturn:
     raise ValueError(f"non-standard JSON constant {name}")
 
 
+def _nesting_exceeds(content: str, limit: int) -> bool:
+    """Whether the brackets outside JSON strings nest deeper than `limit`. One pass, no
+    recursion; a backslash inside a string hides the next character (an escaped quote)."""
+    depth = 0
+    in_string = False
+    escaped = False
+    for char in content:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "[{":
+            depth += 1
+            if depth > limit:
+                return True
+        elif char in "]}" and depth:
+            depth -= 1
+    return False
+
+
 def _parse(content: str) -> object:
-    """The parsed value, `_INVALID`, or `_TOO_DEEP`. NaN and ±Infinity are rejected."""
+    """The parsed value, `_INVALID`, or `_TOO_DEEP`. NaN and ±Infinity are rejected. Depth is
+    decided before parsing, by a fixed limit; `RecursionError` stays as a second net."""
+    if len(content) > schema_validate.MAX_DEPTH and _nesting_exceeds(
+        content, schema_validate.MAX_DEPTH
+    ):
+        return _TOO_DEEP
     try:
         return json.loads(content, parse_constant=_reject_constant)
     except ValueError:

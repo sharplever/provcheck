@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
+import stat
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -135,6 +138,11 @@ class World:
 
 @pytest.fixture
 def world(tmp_path: Path) -> World:
+    if sys.platform == "win32":
+        # Only the tests that run the script take this fixture; the ones that read files do not.
+        pytest.skip(
+            "needs a POSIX bash: a bare `bash` on the Windows runner is the absent WSL launcher"
+        )
     return World(tmp_path)
 
 
@@ -401,3 +409,28 @@ def test_refuses_an_identifier_that_only_the_built_outputs_hold(
 def test_a_staging_failure_does_not_print_file_names(world: World, tmp_path: Path) -> None:
     result = world.run(world.commit(), tmp_path / "o")
     assert "README" not in result.stderr
+
+
+def test_the_masking_step_uses_a_form_of_sed_that_bsd_sed_accepts() -> None:
+    """`sed -i EXPR` (no suffix) is a GNU form; BSD sed (macOS) reads EXPR as the suffix."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    assert not re.search(r"\bsed\s+(-\w*\s+)*-i(\s|$)", text), "a bare `sed -i` is not portable"
+
+
+def test_the_export_runs_where_sed_refuses_a_bare_dash_i(world: World, tmp_path: Path) -> None:
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    real = shutil.which("sed")
+    assert real
+    sed = shim / "sed"
+    sed.write_text(
+        '#!/bin/sh\nfor a in "$@"; do [ "$a" = "-i" ] && { echo "bsd sed: bare -i" >&2; exit 1; }; '
+        f'done\nexec {real} "$@"\n',
+        encoding="utf-8",
+    )
+    sed.chmod(sed.stat().st_mode | stat.S_IXUSR)
+    result = world.run(
+        world.commit(), tmp_path / "out", PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert not list((tmp_path / "out").rglob("*.bak"))

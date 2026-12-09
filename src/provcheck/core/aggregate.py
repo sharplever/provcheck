@@ -26,7 +26,7 @@ from provcheck.checks import (
     reasoning_off,
 )
 from provcheck.checks._outcome import outcome
-from provcheck.core.model import Attr, CallClass, CallRecord, Source, Verdict
+from provcheck.core.model import Attr, CallClass, CallRecord, Number, Source, Verdict
 from provcheck.core.provenance import provenance
 from provcheck.core.shape import shape_hash, shape_of
 from provcheck.core.tags import is_tag
@@ -98,7 +98,7 @@ class KeyResult(BaseModel):
     miss: dict[str, tuple[float, float]]
     first_day: date
     last_day: date
-    info_summary: dict[str, float | int | None]
+    info_summary: dict[str, Number | None]
 
     @property
     def is_pooled(self) -> bool:
