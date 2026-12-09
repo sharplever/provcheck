@@ -1,0 +1,74 @@
+{
+  "short-text": {
+    "response_format": "none",
+    "max_tokens": 256,
+    "expected_length": "short",
+    "system": null,
+    "tasks": [
+      "Summarise in two sentences: A community garden opened on a former parking lot. Volunteers built twenty raised beds, installed a rainwater tank, and now share the harvest with a nearby food pantry.",
+      "Convert 72 degrees Fahrenheit to Celsius and show the calculation in one line.",
+      "Write a three-sentence email asking a colleague to move Thursday's meeting to Friday morning.",
+      "Explain in two sentences why the sky looks blue during the day.",
+      "Give three tips for keeping a houseplant alive while travelling for a week.",
+      "Rewrite this sentence in a more formal tone: 'Hey, can you send me that report asap?'",
+      "List four items to pack for a one-day hike.",
+      "What is the difference between a list and a tuple in Python? Answer in two sentences.",
+      "Convert 5 kilometres to miles and state the result to one decimal place.",
+      "Suggest a short, friendly name for a neighbourhood book-swap shelf and explain the choice in one sentence."
+    ]
+  },
+  "short-json": {
+    "response_format": "json_mode",
+    "max_tokens": 256,
+    "expected_length": "short",
+    "system": "Answer with a single JSON object and nothing else.",
+    "tasks": [
+      "Return a JSON object with the keys \"city\" and \"country\" for the capital of France.",
+      "Return a JSON object listing three fruits under the key \"fruits\" as an array of strings.",
+      "Convert 3 hours and 20 minutes into minutes and return a JSON object with the key \"minutes\" holding the number.",
+      "Return a JSON object describing a book with the keys \"title\", \"pages\" and \"genre\"; invent plausible values.",
+      "Return a JSON object with the keys \"celsius\" and \"fahrenheit\" for the boiling point of water at sea level.",
+      "Classify the sentiment of 'The soup was cold and the service was slow' and return a JSON object with the keys \"sentiment\" and \"reason\".",
+      "Return a JSON object with the key \"weekdays\" holding an array of the five weekday names, Monday to Friday.",
+      "Extract the date and the room from 'The workshop is on 14 March in Room 2B' and return a JSON object with the keys \"date\" and \"room\".",
+      "Return a JSON object with the keys \"item\", \"quantity\" and \"unit\" for the shopping note 'two litres of milk'.",
+      "Return a JSON object with the keys \"a\", \"b\" and \"sum\" where a is 17, b is 25 and sum is their total."
+    ]
+  },
+  "long-text": {
+    "response_format": "none",
+    "max_tokens": 2048,
+    "expected_length": "long",
+    "system": null,
+    "tasks": [
+      "Write a short explanatory article of about 400 words on how a bicycle's gears let a rider climb hills more easily.",
+      "Describe, in about 400 words, a sensible weekly routine for learning to cook ten basic dishes from scratch.",
+      "Write a clear step-by-step guide of about 400 words for planning a small birthday party for ten guests on a modest budget.",
+      "Explain in about 400 words how a public library lends books, from membership to returns, for someone who has never used one.",
+      "Write a short story of about 400 words about a lighthouse keeper who finds a message in a bottle.",
+      "Compare walking, cycling and taking the bus for a five-kilometre commute, in about 400 words, covering time, cost and comfort.",
+      "Write about 400 words explaining the water cycle to a ten-year-old, with one everyday example for each stage.",
+      "Draft a friendly newsletter of about 400 words for a local running club announcing a spring training schedule.",
+      "Explain in about 400 words what to check when buying a used bicycle, in order of importance.",
+      "Write about 400 words on the benefits and drawbacks of working from home for a small team."
+    ]
+  },
+  "capped-text": {
+    "response_format": "none",
+    "max_tokens": 64,
+    "expected_length": "long",
+    "system": null,
+    "tasks": [
+      "Write a short explanatory article of about 400 words on how a bicycle's gears let a rider climb hills more easily.",
+      "Describe, in about 400 words, a sensible weekly routine for learning to cook ten basic dishes from scratch.",
+      "Write a clear step-by-step guide of about 400 words for planning a small birthday party for ten guests on a modest budget.",
+      "Explain in about 400 words how a public library lends books, from membership to returns, for someone who has never used one.",
+      "Write a short story of about 400 words about a lighthouse keeper who finds a message in a bottle.",
+      "Compare walking, cycling and taking the bus for a five-kilometre commute, in about 400 words, covering time, cost and comfort.",
+      "Write about 400 words explaining the water cycle to a ten-year-old, with one everyday example for each stage.",
+      "Draft a friendly newsletter of about 400 words for a local running club announcing a spring training schedule.",
+      "Explain in about 400 words what to check when buying a used bicycle, in order of importance.",
+      "Write about 400 words on the benefits and drawbacks of working from home for a small team."
+    ]
+  }
+}

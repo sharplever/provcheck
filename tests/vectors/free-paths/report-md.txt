@@ -1,0 +1,23 @@
+exit 1
+--- stdout
+# provcheck public report
+
+No row is published.
+
+## Published rows
+
+none
+
+## Withheld (4)
+
+| Model | Endpoint | Shape | Check | Status |
+| --- | --- | --- | --- | --- |
+| acme/m1 | unnamed endpoint | format none, max_tokens le1024, length long, reasoning off (enabled:false), streaming off, tools off | reasoning_off | not shown: evidence below the standard |
+| acme/m1 | unnamed endpoint | format none, max_tokens le1024, length long, reasoning off (enabled:false), streaming off, tools off | reasoning_off | not shown: evidence below the standard |
+| acme/m1 | unnamed endpoint | format none, max_tokens le1024, length long, reasoning off (enabled:false), streaming off, tools off | max_tokens | not shown: evidence below the standard |
+| acme/m1 | unnamed endpoint | format none, max_tokens le1024, length long, reasoning off (enabled:false), streaming off, tools off | max_tokens | not shown: evidence below the standard |
+
+## What this cannot tell you
+
+These results describe measured behaviour only: what was observed when the stated parameters were sent, as recorded in the supplied logs, in the stated window, for the listed model, request shape and check. They cannot tell whether a parameter was dropped by the aggregator or by the serving provider. "No violation observed" is not proof that none occurs: the miss ranges on every row give the chance that the flagging rule stays silent at a true violation rate of 10, 25 or 50 percent, assuming independent calls at a constant rate. Behaviour can change after the window. Nothing here is a statement about anyone's intent. Providers that are not named are anonymised to reduce public attribution; anonymisation does not prevent identification.
+--- stderr

@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.1.0",
+  "tool_version": "0.1.0",
+  "result_id": "00000000-0000-4000-8000-000000000003",
+  "notice": "private: contains account-linkable ids \u2014 do not publish",
+  "completion": {
+    "status": "partial",
+    "reason": "spend unresolved"
+  },
+  "run": {
+    "started": "2026-11-25T13:00:00Z",
+    "finished": "2026-11-25T13:00:00Z",
+    "args": {
+      "command": "watch",
+      "models": "1",
+      "window_days": "7",
+      "results": "1",
+      "liveness": "yes",
+      "attribution": "off",
+      "allow_byok": "yes",
+      "policy": "no",
+      "reset_baseline": "no",
+      "think_tags": "on"
+    },
+    "thresholds": {
+      "rules_version": 2,
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": {
+      "a31d115fbc81": "{\"v\":1,\"length_class\":\"short\",\"max_tokens_bucket\":\"le256\",\"reasoning_enabled\":false,\"reasoning_encoding\":\"enabled:false\",\"response_format\":\"none\",\"streaming\":false,\"tools\":false}"
+    },
+    "spend": {
+      "cap": "1",
+      "confirmed": "0.00001",
+      "reserved": "0.004301",
+      "unresolved": "0.004301",
+      "byok_subtotal": "0",
+      "over_limit": "false",
+      "currency": "USD",
+      "scope": "aggregator spend as reserved"
+    }
+  },
+  "catalogue_snapshot_ref": {
+    "labx/alpha-70b": {
+      "model": "labx/alpha-70b",
+      "fetched_at": "2026-11-25T13:00:00+00:00",
+      "sha256": "4f530a83a83ecd2f464758411c740983607544d01b13cfcc3451ec131e0ec649"
+    }
+  },
+  "command": "watch",
+  "payload": {
+    "models": [
+      "labx/alpha-70b"
+    ],
+    "initialised": false,
+    "catalogue_changes": [
+      {
+        "model": "labx/alpha-70b",
+        "tag": "acme/fp8",
+        "kind": "changed",
+        "field": "quantization",
+        "before": "fp8",
+        "after": "int4"
+      },
+      {
+        "model": "labx/alpha-70b",
+        "tag": "bravo/bf16",
+        "kind": "removed",
+        "field": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "model": "labx/alpha-70b",
+        "tag": "cirrus/x",
+        "kind": "added",
+        "field": null,
+        "before": null,
+        "after": null
+      }
+    ],
+    "behaviour": [
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": "a31d115fbc81",
+        "check": "max_tokens",
+        "previous": null,
+        "current": {
+          "k": 0,
+          "n": 8,
+          "n_applicable": 8,
+          "verdict": "no_violation_observed",
+          "upper": 0.3123439780663678
+        },
+        "changed": false,
+        "reason": "insufficient evidence"
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": "a31d115fbc81",
+        "check": "reasoning_off",
+        "previous": null,
+        "current": {
+          "k": 0,
+          "n": 8,
+          "n_applicable": 8,
+          "verdict": "no_violation_observed",
+          "upper": 0.3123439780663678
+        },
+        "changed": false,
+        "reason": "insufficient evidence"
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": "a31d115fbc81",
+        "check": "max_tokens",
+        "previous": null,
+        "current": {
+          "k": 0,
+          "n": 8,
+          "n_applicable": 8,
+          "verdict": "no_violation_observed",
+          "upper": 0.3123439780663678
+        },
+        "changed": false,
+        "reason": "insufficient evidence"
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": "a31d115fbc81",
+        "check": "reasoning_off",
+        "previous": null,
+        "current": {
+          "k": 8,
+          "n": 8,
+          "n_applicable": 8,
+          "verdict": "flagged",
+          "upper": 1.0
+        },
+        "changed": true,
+        "reason": "newly flagged"
+      }
+    ],
+    "liveness": [
+      {
+        "model": "labx/alpha-70b",
+        "tag": "acme/fp8",
+        "status": "usable",
+        "previous": null,
+        "reason": null
+      },
+      {
+        "model": "labx/alpha-70b",
+        "tag": "cirrus/x",
+        "status": "unusable",
+        "previous": null,
+        "reason": "no usable route under the requested constraints"
+      }
+    ],
+    "labels": [
+      "public probe: special-casing possible"
+    ]
+  }
+}

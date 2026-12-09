@@ -1,0 +1,42 @@
+{
+  "data": {
+    "id": "labx/alpha-70b",
+    "name": "Alpha 70B",
+    "architecture": {"tokenizer": "Other", "modality": "text->text"},
+    "endpoints": [
+      {
+        "tag": "cirrus/fp8",
+        "provider_name": "Cirrus",
+        "quantization": "fp8",
+        "service_tier": null,
+        "supported_parameters": ["temperature", "seed", "stop", "max_tokens"],
+        "status": 0,
+        "context_length": 32768,
+        "max_prompt_tokens": 32000,
+        "max_completion_tokens": 4096,
+        "pricing": {
+          "prompt": "0.000002",
+          "completion": "0.000006",
+          "request": "0",
+          "image": "0",
+          "discount": 0,
+          "overrides": []
+        },
+        "uptime_last_30m": 99.5
+      },
+      {
+        "tag": "delta/flex",
+        "provider_name": "Delta",
+        "quantization": null,
+        "service_tier": "flex",
+        "supported_parameters": ["temperature", "seed"],
+        "status": -1,
+        "context_length": 16384,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": null,
+        "pricing": {"prompt": "0.000001", "completion": "0.000003"},
+        "uptime_last_30m": null
+      }
+    ]
+  }
+}

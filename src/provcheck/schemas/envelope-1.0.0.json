@@ -1,0 +1,1494 @@
+{
+  "$defs": {
+    "CallClass": {
+      "enum": [
+        "honoured",
+        "not_honoured",
+        "unmeasurable",
+        "excluded"
+      ],
+      "title": "CallClass",
+      "type": "string"
+    },
+    "CallEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "answers": {
+          "provenance": "measured",
+          "title": "Answers",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": "measured",
+          "title": "Attrs",
+          "type": "object"
+        },
+        "call_id": {
+          "provenance": "measured",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "call_id_synthesised": {
+          "provenance": "measured",
+          "title": "Call Id Synthesised",
+          "type": "boolean"
+        },
+        "collected_at": {
+          "format": "date-time",
+          "provenance": "measured",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Endpoint"
+        },
+        "endpoint_confirmed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Endpoint Confirmed"
+        },
+        "endpoint_key": {
+          "provenance": "measured",
+          "title": "Endpoint Key",
+          "type": "string"
+        },
+        "info": {
+          "$ref": "#/$defs/Info",
+          "provenance": "measured"
+        },
+        "model": {
+          "provenance": "measured",
+          "title": "Model",
+          "type": "string"
+        },
+        "outcomes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CallOutcome"
+          },
+          "provenance": "measured",
+          "title": "Outcomes",
+          "type": "object"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Provider"
+        },
+        "shape_hash": {
+          "provenance": "measured",
+          "title": "Shape Hash",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "openrouter",
+            "unknown"
+          ],
+          "provenance": "measured",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "call_id_synthesised",
+        "source",
+        "collected_at",
+        "model",
+        "provider",
+        "endpoint",
+        "endpoint_key",
+        "endpoint_confirmed",
+        "shape_hash",
+        "attrs",
+        "outcomes",
+        "answers",
+        "info"
+      ],
+      "title": "CallEvidence",
+      "type": "object"
+    },
+    "CallOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "cls": {
+          "$ref": "#/$defs/CallClass",
+          "provenance": "measured"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Label"
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Qualifier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "catalogue"
+        },
+        "reason": {
+          "provenance": "measured",
+          "title": "Reason",
+          "type": "string"
+        },
+        "severe": {
+          "provenance": "measured",
+          "title": "Severe",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cls",
+        "qualifier",
+        "severe",
+        "label",
+        "reason"
+      ],
+      "title": "CallOutcome",
+      "type": "object"
+    },
+    "CheckEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalogue Snapshot Ref"
+        },
+        "command": {
+          "const": "check",
+          "title": "Command",
+          "type": "string"
+        },
+        "completion": {
+          "$ref": "#/$defs/Completion"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notice"
+        },
+        "payload": {
+          "$ref": "#/$defs/CheckPayload"
+        },
+        "result_id": {
+          "title": "Result Id",
+          "type": "string"
+        },
+        "run": {
+          "$ref": "#/$defs/Run"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tool_version",
+        "result_id",
+        "notice",
+        "completion",
+        "run",
+        "command",
+        "payload"
+      ],
+      "title": "CheckEnvelope",
+      "type": "object"
+    },
+    "CheckPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "items": {
+            "$ref": "#/$defs/CallEvidence"
+          },
+          "provenance": "measured",
+          "title": "Calls",
+          "type": "array"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/$defs/KeyResult"
+          },
+          "provenance": "measured",
+          "title": "Keys",
+          "type": "array"
+        },
+        "measurable_share": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": "measured",
+          "title": "Measurable Share",
+          "type": "object"
+        }
+      },
+      "required": [
+        "calls",
+        "keys",
+        "measurable_share"
+      ],
+      "title": "CheckPayload",
+      "type": "object"
+    },
+    "Completion": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "status": {
+          "$ref": "#/$defs/CompletionStatus"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "title": "Completion",
+      "type": "object"
+    },
+    "CompletionStatus": {
+      "enum": [
+        "complete",
+        "partial",
+        "stopped"
+      ],
+      "title": "CompletionStatus",
+      "type": "string"
+    },
+    "Info": {
+      "additionalProperties": false,
+      "properties": {
+        "finish_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Finish Reason"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Latency Ms"
+        },
+        "null_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "provenance": "measured",
+          "title": "Null Reasons",
+          "type": "object"
+        },
+        "prompt_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Prompt Tokens"
+        },
+        "reasoning_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Reasoning Share"
+        },
+        "stop_overrun": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Stop Overrun"
+        },
+        "usage_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Usage Ratio"
+        }
+      },
+      "required": [
+        "finish_reason",
+        "reasoning_share",
+        "usage_ratio",
+        "stop_overrun",
+        "latency_ms",
+        "prompt_tokens",
+        "null_reasons"
+      ],
+      "title": "Info",
+      "type": "object"
+    },
+    "KeyResult": {
+      "additionalProperties": false,
+      "properties": {
+        "answers": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "provenance": "measured",
+          "title": "Answers",
+          "type": "object"
+        },
+        "check": {
+          "provenance": "measured",
+          "title": "Check",
+          "type": "string"
+        },
+        "classes": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "provenance": "measured",
+          "title": "Classes",
+          "type": "object"
+        },
+        "endpoint_key": {
+          "provenance": "measured",
+          "title": "Endpoint Key",
+          "type": "string"
+        },
+        "first_day": {
+          "format": "date",
+          "provenance": "measured",
+          "title": "First Day",
+          "type": "string"
+        },
+        "info_summary": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": "measured",
+          "title": "Info Summary",
+          "type": "object"
+        },
+        "k_not": {
+          "provenance": "measured",
+          "title": "K Not",
+          "type": "integer"
+        },
+        "k_severe": {
+          "provenance": "measured",
+          "title": "K Severe",
+          "type": "integer"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "provenance": "measured",
+          "title": "Labels",
+          "type": "object"
+        },
+        "last_day": {
+          "format": "date",
+          "provenance": "measured",
+          "title": "Last Day",
+          "type": "string"
+        },
+        "miss": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "provenance": "measured",
+          "title": "Miss",
+          "type": "object"
+        },
+        "model": {
+          "provenance": "measured",
+          "title": "Model",
+          "type": "string"
+        },
+        "n_applicable": {
+          "provenance": "measured",
+          "title": "N Applicable",
+          "type": "integer"
+        },
+        "n_measurable": {
+          "provenance": "measured",
+          "title": "N Measurable",
+          "type": "integer"
+        },
+        "n_shapes": {
+          "provenance": "measured",
+          "title": "N Shapes",
+          "type": "integer"
+        },
+        "n_total": {
+          "provenance": "measured",
+          "title": "N Total",
+          "type": "integer"
+        },
+        "qualifiers": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "provenance": "catalogue",
+          "title": "Qualifiers",
+          "type": "object"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Reason"
+        },
+        "shape_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Shape Hash"
+        },
+        "unmeasurable_reasons": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "provenance": "measured",
+          "title": "Unmeasurable Reasons",
+          "type": "object"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Upper"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict",
+          "provenance": "measured"
+        }
+      },
+      "required": [
+        "model",
+        "endpoint_key",
+        "shape_hash",
+        "n_shapes",
+        "check",
+        "n_total",
+        "n_applicable",
+        "n_measurable",
+        "k_not",
+        "k_severe",
+        "classes",
+        "qualifiers",
+        "labels",
+        "unmeasurable_reasons",
+        "answers",
+        "verdict",
+        "reason",
+        "upper",
+        "miss",
+        "first_day",
+        "last_day",
+        "info_summary"
+      ],
+      "title": "KeyResult",
+      "type": "object"
+    },
+    "NeedCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "k": {
+          "provenance": "measured",
+          "title": "K",
+          "type": "integer"
+        },
+        "measurable_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Measurable Share"
+        },
+        "n": {
+          "provenance": "measured",
+          "title": "N",
+          "type": "integer"
+        },
+        "n_applicable": {
+          "provenance": "measured",
+          "title": "N Applicable",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "k",
+        "n",
+        "n_applicable",
+        "measurable_share"
+      ],
+      "title": "NeedCounts",
+      "type": "object"
+    },
+    "PublicAggregate": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "provenance": "measured",
+          "title": "Check",
+          "type": "string"
+        },
+        "k_flagged": {
+          "provenance": "measured",
+          "title": "K Flagged",
+          "type": "integer"
+        },
+        "n_endpoints": {
+          "provenance": "measured",
+          "title": "N Endpoints",
+          "type": "integer"
+        },
+        "n_models": {
+          "provenance": "measured",
+          "title": "N Models",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "check",
+        "n_endpoints",
+        "k_flagged",
+        "n_models"
+      ],
+      "title": "PublicAggregate",
+      "type": "object"
+    },
+    "PublicRow": {
+      "additionalProperties": false,
+      "properties": {
+        "anonymised": {
+          "provenance": "measured",
+          "title": "Anonymised",
+          "type": "boolean"
+        },
+        "check": {
+          "provenance": "measured",
+          "title": "Check",
+          "type": "string"
+        },
+        "label": {
+          "provenance": "measured",
+          "title": "Label",
+          "type": "string"
+        },
+        "model": {
+          "provenance": "measured",
+          "title": "Model",
+          "type": "string"
+        },
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/RunStat"
+          },
+          "provenance": "measured",
+          "title": "Runs",
+          "type": "array"
+        },
+        "shape": {
+          "$ref": "#/$defs/PublicShape",
+          "provenance": "measured"
+        },
+        "verdict": {
+          "enum": [
+            "flagged",
+            "violation_observed_not_flagged",
+            "no_violation_observed",
+            "inconsistent_across_runs"
+          ],
+          "provenance": "measured",
+          "title": "Verdict",
+          "type": "string"
+        },
+        "verdict_words": {
+          "provenance": "measured",
+          "title": "Verdict Words",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "label",
+        "anonymised",
+        "shape",
+        "check",
+        "verdict",
+        "verdict_words",
+        "runs"
+      ],
+      "title": "PublicRow",
+      "type": "object"
+    },
+    "PublicRun": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "object"
+        },
+        "shapes": {
+          "items": {
+            "$ref": "#/$defs/PublicShape"
+          },
+          "title": "Shapes",
+          "type": "array"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Thresholds",
+          "type": "object"
+        }
+      },
+      "required": [
+        "args",
+        "thresholds",
+        "shapes"
+      ],
+      "title": "PublicRun",
+      "type": "object"
+    },
+    "PublicShape": {
+      "additionalProperties": false,
+      "properties": {
+        "length_class": {
+          "enum": [
+            "short",
+            "long",
+            "unknown",
+            "other"
+          ],
+          "provenance": "measured",
+          "title": "Length Class",
+          "type": "string"
+        },
+        "max_tokens_bucket": {
+          "enum": [
+            "le256",
+            "le1024",
+            "le4096",
+            "gt4096",
+            "unknown",
+            "other"
+          ],
+          "provenance": "measured",
+          "title": "Max Tokens Bucket",
+          "type": "string"
+        },
+        "reasoning_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Reasoning Enabled"
+        },
+        "reasoning_encoding": {
+          "anyOf": [
+            {
+              "enum": [
+                "enabled:false",
+                "effort:none",
+                "exclude:true",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Reasoning Encoding"
+        },
+        "response_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "json_mode",
+                "json_schema",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Response Format"
+        },
+        "streaming": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Streaming"
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Tools"
+        }
+      },
+      "required": [
+        "response_format",
+        "max_tokens_bucket",
+        "length_class",
+        "reasoning_enabled",
+        "reasoning_encoding",
+        "streaming",
+        "tools"
+      ],
+      "title": "PublicShape",
+      "type": "object"
+    },
+    "Qualifier": {
+      "enum": [
+        "promised",
+        "not_advertised",
+        "promise_not_captured"
+      ],
+      "title": "Qualifier",
+      "type": "string"
+    },
+    "Rank": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NeedCounts"
+          },
+          "provenance": "measured",
+          "title": "Counts",
+          "type": "object"
+        },
+        "endpoint_key": {
+          "provenance": "measured",
+          "title": "Endpoint Key",
+          "type": "string"
+        },
+        "flags_elsewhere": {
+          "items": {
+            "type": "string"
+          },
+          "provenance": "measured",
+          "title": "Flags Elsewhere",
+          "type": "array"
+        },
+        "not_rankable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Not Rankable"
+        },
+        "per_need": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Verdict"
+          },
+          "provenance": "measured",
+          "title": "Per Need",
+          "type": "object"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "provenance": "catalogue",
+          "title": "Price"
+        },
+        "worst_upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Worst Upper"
+        }
+      },
+      "required": [
+        "endpoint_key",
+        "per_need",
+        "counts",
+        "not_rankable",
+        "worst_upper",
+        "flags_elsewhere"
+      ],
+      "title": "Rank",
+      "type": "object"
+    },
+    "ReportEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "const": "report",
+          "title": "Command",
+          "type": "string"
+        },
+        "completion": {
+          "$ref": "#/$defs/Completion"
+        },
+        "payload": {
+          "$ref": "#/$defs/ReportPayload"
+        },
+        "run": {
+          "$ref": "#/$defs/PublicRun"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tool_version",
+        "command",
+        "completion",
+        "run",
+        "payload"
+      ],
+      "title": "ReportEnvelope",
+      "type": "object"
+    },
+    "ReportPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregates": {
+          "items": {
+            "$ref": "#/$defs/PublicAggregate"
+          },
+          "provenance": "measured",
+          "title": "Aggregates",
+          "type": "array"
+        },
+        "limits_text": {
+          "provenance": "measured",
+          "title": "Limits Text",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PublicRow"
+          },
+          "provenance": "measured",
+          "title": "Rows",
+          "type": "array"
+        },
+        "source": {
+          "provenance": "measured",
+          "title": "Source",
+          "type": "string"
+        },
+        "window": {
+          "provenance": "measured",
+          "title": "Window",
+          "type": "string"
+        },
+        "withheld": {
+          "items": {
+            "$ref": "#/$defs/Stub"
+          },
+          "provenance": "measured",
+          "title": "Withheld",
+          "type": "array"
+        },
+        "withheld_count": {
+          "provenance": "measured",
+          "title": "Withheld Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "window",
+        "source",
+        "rows",
+        "withheld",
+        "withheld_count",
+        "aggregates",
+        "limits_text"
+      ],
+      "title": "ReportPayload",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "object"
+        },
+        "finished": {
+          "format": "date-time",
+          "title": "Finished",
+          "type": "string"
+        },
+        "shapes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Shapes",
+          "type": "object"
+        },
+        "spend": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spend"
+        },
+        "started": {
+          "format": "date-time",
+          "title": "Started",
+          "type": "string"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Thresholds",
+          "type": "object"
+        }
+      },
+      "required": [
+        "started",
+        "finished",
+        "args",
+        "thresholds",
+        "shapes"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "RunStat": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "measured",
+            "promised_only"
+          ],
+          "provenance": "measured",
+          "title": "Basis",
+          "type": "string"
+        },
+        "k": {
+          "provenance": "measured",
+          "title": "K",
+          "type": "integer"
+        },
+        "measurable_share": {
+          "provenance": "measured",
+          "title": "Measurable Share",
+          "type": "number"
+        },
+        "miss": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "provenance": "measured",
+          "title": "Miss",
+          "type": "object"
+        },
+        "n": {
+          "provenance": "measured",
+          "title": "N",
+          "type": "integer"
+        },
+        "n_applicable": {
+          "provenance": "measured",
+          "title": "N Applicable",
+          "type": "integer"
+        },
+        "upper": {
+          "provenance": "measured",
+          "title": "Upper",
+          "type": "number"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict",
+          "provenance": "measured"
+        },
+        "verdict_words": {
+          "provenance": "measured",
+          "title": "Verdict Words",
+          "type": "string"
+        }
+      },
+      "required": [
+        "k",
+        "n",
+        "n_applicable",
+        "measurable_share",
+        "verdict",
+        "verdict_words",
+        "upper",
+        "miss",
+        "basis"
+      ],
+      "title": "RunStat",
+      "type": "object"
+    },
+    "SelectEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_snapshot_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalogue Snapshot Ref"
+        },
+        "command": {
+          "const": "select",
+          "title": "Command",
+          "type": "string"
+        },
+        "completion": {
+          "$ref": "#/$defs/Completion"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notice"
+        },
+        "payload": {
+          "$ref": "#/$defs/SelectPayload"
+        },
+        "result_id": {
+          "title": "Result Id",
+          "type": "string"
+        },
+        "run": {
+          "$ref": "#/$defs/Run"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tool_version",
+        "result_id",
+        "notice",
+        "completion",
+        "run",
+        "command",
+        "payload"
+      ],
+      "title": "SelectEnvelope",
+      "type": "object"
+    },
+    "SelectPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/ShapeGroup"
+          },
+          "provenance": "measured",
+          "title": "Groups",
+          "type": "array"
+        },
+        "meaning": {
+          "provenance": "measured",
+          "title": "Meaning",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "provenance": "measured",
+          "title": "Model"
+        }
+      },
+      "required": [
+        "model",
+        "groups",
+        "meaning"
+      ],
+      "title": "SelectPayload",
+      "type": "object"
+    },
+    "ShapeGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "below": {
+          "items": {
+            "$ref": "#/$defs/Rank"
+          },
+          "provenance": "measured",
+          "title": "Below",
+          "type": "array"
+        },
+        "excluded": {
+          "items": {
+            "$ref": "#/$defs/Rank"
+          },
+          "provenance": "measured",
+          "title": "Excluded",
+          "type": "array"
+        },
+        "insufficient": {
+          "items": {
+            "$ref": "#/$defs/Rank"
+          },
+          "provenance": "measured",
+          "title": "Insufficient",
+          "type": "array"
+        },
+        "ranked": {
+          "items": {
+            "$ref": "#/$defs/Rank"
+          },
+          "provenance": "measured",
+          "title": "Ranked",
+          "type": "array"
+        },
+        "shape_hash": {
+          "provenance": "measured",
+          "title": "Shape Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shape_hash",
+        "ranked",
+        "below",
+        "insufficient",
+        "excluded"
+      ],
+      "title": "ShapeGroup",
+      "type": "object"
+    },
+    "Stub": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "provenance": "measured",
+          "title": "Check",
+          "type": "string"
+        },
+        "label": {
+          "provenance": "measured",
+          "title": "Label",
+          "type": "string"
+        },
+        "model": {
+          "provenance": "measured",
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "provenance": "measured",
+          "title": "Reason",
+          "type": "string"
+        },
+        "shape": {
+          "$ref": "#/$defs/PublicShape",
+          "provenance": "measured"
+        }
+      },
+      "required": [
+        "model",
+        "label",
+        "shape",
+        "check",
+        "reason"
+      ],
+      "title": "Stub",
+      "type": "object"
+    },
+    "Verdict": {
+      "enum": [
+        "flagged",
+        "violation_observed_not_flagged",
+        "no_violation_observed",
+        "insufficient_evidence"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "discriminator": {
+    "mapping": {
+      "check": "#/$defs/CheckEnvelope",
+      "report": "#/$defs/ReportEnvelope",
+      "select": "#/$defs/SelectEnvelope"
+    },
+    "propertyName": "command"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CheckEnvelope"
+    },
+    {
+      "$ref": "#/$defs/SelectEnvelope"
+    },
+    {
+      "$ref": "#/$defs/ReportEnvelope"
+    }
+  ],
+  "title": "provcheck result envelope 1.0.0"
+}

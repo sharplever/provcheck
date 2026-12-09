@@ -1,0 +1,12 @@
+exit 0
+--- stdout
+provcheck probe: model labx/alpha-70b; shape builtin:short-text; arms default; 8 calls per endpoint; 16 planned; 0 sent
+dry run: no paid call made
+public probe: special-casing possible
+completion: complete
+spend: cap none; confirmed 0; reserved 0; unresolved 0; byok subtotal 0 (aggregator spend as reserved)
+planned endpoints:
+  acme/fp8  provider acme  quantization fp8  tier none  completion $4.00/M  reservation per call not computable  [paid call refused: billable bound not proven for this tokenizer]
+  bravo/bf16  provider bravo  quantization bf16  tier none  completion $4.00/M  reservation per call not computable  [paid call refused: billable bound not proven for this tokenizer]
+--- stderr
+posts 0

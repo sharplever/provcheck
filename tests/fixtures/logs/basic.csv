@@ -1,0 +1,4 @@
+call_id,collected_at,model,endpoint,provider,response_format,max_tokens,reasoning_enabled,reasoning_encoding,streaming,tools,status,completion_tokens,reasoning_tokens,prompt_tokens,content,finish_reason,latency_ms
+b1,2026-01-05T12:00:00Z,acme/m1,acme/fp8,acme,none,1000,false,enabled:false,false,false,ok,100,0,20,Paris.,stop,500
+b2,2026-01-05T12:01:00+00:00,acme/m1,acme/fp8,acme,none,1000,false,enabled:false,false,false,ok,100,60,20,Paris.,stop,
+,2026-01-05T12:02:00Z,acme/m1,,bravo,,,,,,,error,,,,,,

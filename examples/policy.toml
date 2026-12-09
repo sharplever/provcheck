@@ -1,0 +1,50 @@
+# provcheck publication policy (example). The policy is the publisher's: copy this file,
+# read each provider's terms yourself and keep the dates current. `report --public` refuses a
+# policy reviewed more than 90 days ago, and a `named` or `permission` entry whose terms were
+# read more than 90 days ago. A provider without an entry is anonymised.
+#
+# status: named | anonymised | permission | do-not-publish | do-not-probe
+#   named           the report may name the provider (its terms allow publication)
+#   permission      the provider gave written permission (permission_ref is required)
+#   anonymised      shown only as "Provider A, B, ..." (the default for unknown providers)
+#   do-not-publish  removed from every row, stub and aggregate
+#   do-not-probe    as do-not-publish in reports; `probe` also skips its endpoints
+#
+# tags: a named row prints the endpoint tag, which is free text from the log and may carry a
+# secret or a path. A tag is printed only when it is listed, exactly (whole string, case
+# sensitive), in `tags` of its `named` or `permission` entry, and is shaped like a catalogue
+# id. Any other tag is withheld as "(not shown)". An entry without `tags` approves none.
+#
+# One provider, several names: an anonymised provider is shown only when at least two distinct
+# providers serve the same model, shape and check, and providers are told apart by name. If
+# one company serves under several product or brand names (as endpoint tag prefixes or
+# provider fields), list them all as `aliases` of one entry, even an `anonymised` one, or the
+# report counts them as separate providers and the anonymity guard does not hold.
+
+version = 1
+reviewed_on = 2026-11-24
+
+# [providers.acme]
+# aliases = ["Acme Inc"]
+# status = "named"
+# tags = ["acme/fp8", "acme/int4"]  # the exact endpoint tags the report may print
+# terms_url = "https://example.invalid/acme/terms"
+# read_on = 2026-11-24
+# clause = "the quoted clause that allows publishing measurements"
+# reviewer = "initials of the person who read the terms"
+#
+# [providers.bravo]
+# status = "permission"
+# tags = ["bravo/int4"]
+# terms_url = "https://example.invalid/bravo/terms"
+# read_on = 2026-11-24
+# clause = "the quoted clause"
+# reviewer = "initials"
+# permission_ref = "reference to the written permission"
+#
+# [providers.cirrus]
+# status = "do-not-publish"
+#
+# [providers.delta]
+# status = "anonymised"
+# aliases = ["delta-cloud", "Delta Studio"]  # every name the company serves under

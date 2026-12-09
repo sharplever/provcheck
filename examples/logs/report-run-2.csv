@@ -1,0 +1,25 @@
+call_id,collected_at,model,endpoint,provider,endpoint_confirmed,response_format,max_tokens,reasoning_enabled,reasoning_encoding,streaming,tools,status,completion_tokens,reasoning_tokens,prompt_tokens,content,finish_reason,latency_ms
+r2-acme-01,2026-01-12T12:00:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,420
+r2-acme-02,2026-01-12T12:01:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,437
+r2-acme-03,2026-01-12T12:02:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,454
+r2-acme-04,2026-01-12T12:03:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,471
+r2-acme-05,2026-01-12T12:04:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,488
+r2-acme-06,2026-01-12T12:05:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,505
+r2-acme-07,2026-01-12T12:06:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,522
+r2-acme-08,2026-01-12T12:07:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,539
+r2-acme-09,2026-01-12T12:08:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,556
+r2-acme-10,2026-01-12T12:09:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,573
+r2-acme-11,2026-01-12T12:10:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,590
+r2-acme-12,2026-01-12T12:11:00Z,acme/m1,acme/fp8,acme,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,607
+r2-bravo-01,2026-01-12T12:00:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,420
+r2-bravo-02,2026-01-12T12:01:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,56,48,24,Paris is the capital of France.,stop,437
+r2-bravo-03,2026-01-12T12:02:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,454
+r2-bravo-04,2026-01-12T12:03:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,471
+r2-bravo-05,2026-01-12T12:04:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,69,61,24,Paris is the capital of France.,stop,488
+r2-bravo-06,2026-01-12T12:05:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,505
+r2-bravo-07,2026-01-12T12:06:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,522
+r2-bravo-08,2026-01-12T12:07:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,539
+r2-bravo-09,2026-01-12T12:08:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,60,52,24,Paris is the capital of France.,stop,556
+r2-bravo-10,2026-01-12T12:09:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,573
+r2-bravo-11,2026-01-12T12:10:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,590
+r2-bravo-12,2026-01-12T12:11:00Z,acme/m1,bravo/int4,bravo,true,none,1000,false,enabled:false,false,false,ok,8,0,24,Paris is the capital of France.,stop,607

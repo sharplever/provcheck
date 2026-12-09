@@ -1,0 +1,23 @@
+site_name: provcheck
+site_description: Check whether LLM provider endpoints honour the request parameters you send them (reasoning off, max_tokens, JSON output), offline, from your call logs.
+docs_dir: docs
+strict: true
+theme:
+  name: mkdocs
+nav:
+  - Home: index.md
+  - Commands:
+      - check: check.md
+      - select: select.md
+      - report: report.md
+      - probe: probe.md
+      - watch: watch.md
+      - schema: schema.md
+  - Reference:
+      - Input formats: input-formats.md
+      - Verdicts: verdicts.md
+      - Publishing results: publication.md
+      - Limits: limits.md
+  - Project:
+      - Design: design.md
+      - Releasing: releasing.md

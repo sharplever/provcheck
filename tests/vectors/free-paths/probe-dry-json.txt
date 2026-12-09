@@ -1,0 +1,117 @@
+exit 0
+--- stdout
+{
+  "schema_version": "1.1.0",
+  "tool_version": "0.1.0",
+  "result_id": "<volatile>",
+  "notice": "private: contains account-linkable ids \u2014 do not publish",
+  "completion": {
+    "status": "complete",
+    "reason": null
+  },
+  "run": {
+    "started": "<volatile>",
+    "finished": "<volatile>",
+    "args": {
+      "command": "probe",
+      "dry_run": "yes",
+      "calls": "8",
+      "arms": "default",
+      "attribution": "unset",
+      "allow_byok": "no",
+      "shape": "builtin:short-text",
+      "policy": "no",
+      "think_tags": "on",
+      "json": "stdout"
+    },
+    "thresholds": {
+      "rules_version": 2,
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": {},
+    "spend": {
+      "cap": "none",
+      "confirmed": "0",
+      "reserved": "0",
+      "unresolved": "0",
+      "byok_subtotal": "0",
+      "over_limit": "false",
+      "currency": "USD",
+      "scope": "aggregator spend as reserved"
+    }
+  },
+  "catalogue_snapshot_ref": {
+    "model": "labx/alpha-70b",
+    "fetched_at": "2026-11-25T12:00:00.500000+00:00",
+    "sha256": "e042b5f4d45321d2cc37059bdc47ad1b72c41b9fdaec846aea0bab3cfb0a2137"
+  },
+  "command": "probe",
+  "payload": {
+    "calls": [],
+    "keys": [],
+    "measurable_share": {
+      "reasoning_off": null,
+      "max_tokens": null,
+      "structured_output": null
+    },
+    "label": "public probe: special-casing possible",
+    "plan": {
+      "shape": "builtin:short-text",
+      "arms": [
+        "default"
+      ],
+      "calls_per_endpoint": 8,
+      "planned": 16,
+      "posts": 0,
+      "reservation_per_call": {
+        "acme/fp8": "reservation not computable",
+        "bravo/bf16": "reservation not computable"
+      },
+      "skipped": [],
+      "no_route": [],
+      "paid_refused": {
+        "acme/fp8": "billable bound not proven for this tokenizer",
+        "bravo/bf16": "billable bound not proven for this tokenizer"
+      }
+    },
+    "endpoints": [
+      {
+        "tag": "acme/fp8",
+        "provider_name": "acme",
+        "quantization": "fp8",
+        "service_tier": null,
+        "supported_parameters": [
+          "max_tokens",
+          "reasoning",
+          "response_format"
+        ],
+        "price_prompt": "0.000001",
+        "price_completion": "0.000004",
+        "max_completion_tokens": 1000
+      },
+      {
+        "tag": "bravo/bf16",
+        "provider_name": "bravo",
+        "quantization": "bf16",
+        "service_tier": null,
+        "supported_parameters": [
+          "max_tokens",
+          "reasoning",
+          "response_format"
+        ],
+        "price_prompt": "0.000001",
+        "price_completion": "0.000004",
+        "max_completion_tokens": 1000
+      }
+    ]
+  }
+}
+--- stderr
+posts 0

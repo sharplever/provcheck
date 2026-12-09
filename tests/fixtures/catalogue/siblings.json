@@ -1,0 +1,46 @@
+{
+ "data": {
+  "id": "labx/alpha-70b",
+  "architecture": {
+   "tokenizer": "Other"
+  },
+  "endpoints": [
+   {
+    "tag": "acme",
+    "provider_name": "Acme",
+    "service_tier": null,
+    "pricing": {
+     "prompt": "0.000001",
+     "completion": "0.000002"
+    }
+   },
+   {
+    "tag": "acme/fp8",
+    "provider_name": "Acme",
+    "service_tier": null,
+    "pricing": {
+     "prompt": "0.000001",
+     "completion": "0.000002"
+    }
+   },
+   {
+    "tag": "bravo/fp8",
+    "provider_name": "Bravo",
+    "service_tier": null,
+    "pricing": {
+     "prompt": "0.000001",
+     "completion": "0.000002"
+    }
+   },
+   {
+    "tag": "bravo/fp8/flex",
+    "provider_name": "Bravo",
+    "service_tier": "flex",
+    "pricing": {
+     "prompt": "0.000001",
+     "completion": "0.000002"
+    }
+   }
+  ]
+ }
+}

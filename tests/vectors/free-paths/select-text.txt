@@ -1,0 +1,14 @@
+exit 0
+--- stdout
+provcheck select: model acme/m1; needs reasoning-off,max-tokens; 1 shape groups
+ordered by the worst-case violation rate the evidence allows, then by price -- not by quality
+shape 81018eb52362:
+  ranked:
+    1. acme/fp8  worst upper 0.22  reasoning-off: no violation observed (0/12, 12 of 12 applicable measurable)  max-tokens: no violation observed (0/12, 12 of 12 applicable measurable)
+  below (one violation observed, not flagged):
+    none
+  insufficient (never ranked):
+    none
+  excluded:
+    bravo/int4  worst upper 0.53  reasoning-off: flagged (3/12, 12 of 12 applicable measurable)  max-tokens: no violation observed (0/12, 12 of 12 applicable measurable)  (flagged on a needed check: reasoning-off)
+--- stderr

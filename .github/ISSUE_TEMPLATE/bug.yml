@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not behave as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: provcheck version
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste private logs. Logs can contain account-linkable ids; redact them first.

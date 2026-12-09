@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.1.0.dev0",
+  "command": "report",
+  "completion": {
+    "status": "complete",
+    "reason": null
+  },
+  "run": {
+    "args": {
+      "command": "report"
+    },
+    "thresholds": {
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": [
+      {
+        "response_format": "none",
+        "max_tokens_bucket": "le1024",
+        "length_class": "long",
+        "reasoning_enabled": false,
+        "reasoning_encoding": "enabled:false",
+        "streaming": false,
+        "tools": false
+      }
+    ]
+  },
+  "payload": {
+    "window": "2026-01-05..2026-01-12",
+    "source": "the supplied logs",
+    "rows": [
+      {
+        "model": "acme/m1",
+        "label": "Provider A",
+        "anonymised": true,
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "reasoning_off",
+        "verdict": "flagged",
+        "verdict_words": "flagged in both runs",
+        "runs": [
+          {
+            "k": 3,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "flagged",
+            "verdict_words": "flagged",
+            "upper": 0.5273266035603439,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          },
+          {
+            "k": 3,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "flagged",
+            "verdict_words": "flagged",
+            "upper": 0.5273266035603439,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          }
+        ]
+      },
+      {
+        "model": "acme/m1",
+        "label": "Provider B",
+        "anonymised": true,
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "reasoning_off",
+        "verdict": "no_violation_observed",
+        "verdict_words": "no violation observed in both runs",
+        "runs": [
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          },
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          }
+        ]
+      },
+      {
+        "model": "acme/m1",
+        "label": "Provider A",
+        "anonymised": true,
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "max_tokens",
+        "verdict": "no_violation_observed",
+        "verdict_words": "no violation observed in both runs",
+        "runs": [
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          },
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          }
+        ]
+      },
+      {
+        "model": "acme/m1",
+        "label": "Provider B",
+        "anonymised": true,
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "max_tokens",
+        "verdict": "no_violation_observed",
+        "verdict_words": "no violation observed in both runs",
+        "runs": [
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          },
+          {
+            "k": 0,
+            "n": 12,
+            "n_applicable": 12,
+            "measurable_share": 1.0,
+            "verdict": "no_violation_observed",
+            "verdict_words": "no violation observed",
+            "upper": 0.22092219194555585,
+            "miss": {
+              "0.10": [
+                0.2824295364810001,
+                0.6590022517890002
+              ],
+              "0.25": [
+                0.03167635202407837,
+                0.15838176012039185
+              ],
+              "0.50": [
+                0.000244140625,
+                0.003173828125
+              ]
+            },
+            "basis": "measured"
+          }
+        ]
+      }
+    ],
+    "withheld": [
+      {
+        "model": "acme/m1",
+        "label": "unnamed endpoint",
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "reasoning_off",
+        "reason": "evidence below the standard"
+      },
+      {
+        "model": "acme/m1",
+        "label": "unnamed endpoint",
+        "shape": {
+          "response_format": "none",
+          "max_tokens_bucket": "le1024",
+          "length_class": "long",
+          "reasoning_enabled": false,
+          "reasoning_encoding": "enabled:false",
+          "streaming": false,
+          "tools": false
+        },
+        "check": "max_tokens",
+        "reason": "evidence below the standard"
+      }
+    ],
+    "withheld_count": 2,
+    "aggregates": [],
+    "limits_text": "These results describe measured behaviour only: what was observed when the stated parameters were sent, as recorded in the supplied logs, in the stated window, for the listed model, request shape and check. They cannot tell whether a parameter was dropped by the aggregator or by the serving provider. \"No violation observed\" is not proof that none occurs: the miss ranges on every row give the chance that the flagging rule stays silent at a true violation rate of 10, 25 or 50 percent, assuming independent calls at a constant rate. Behaviour can change after the window. Nothing here is a statement about anyone's intent. Providers that are not named are anonymised to reduce public attribution; anonymisation does not prevent identification."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.1.0.dev0",
+  "result_id": "7b76aa6d-0ea8-480b-ae5d-8a4a22bdebe7",
+  "notice": "private: contains account-linkable ids \u2014 do not publish",
+  "completion": {
+    "status": "complete",
+    "reason": null
+  },
+  "run": {
+    "started": "2026-11-24T18:07:34.464656Z",
+    "finished": "2026-11-24T18:07:34.468796Z",
+    "args": {
+      "command": "select",
+      "need": "reasoning-off",
+      "top": "none",
+      "merge": "false",
+      "ignore_other_flags": "false",
+      "json": "file"
+    },
+    "thresholds": {
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": {
+      "81018eb52362": "{\"v\":1,\"length_class\":\"long\",\"max_tokens_bucket\":\"le1024\",\"reasoning_enabled\":false,\"reasoning_encoding\":\"enabled:false\",\"response_format\":\"none\",\"streaming\":false,\"tools\":false}"
+    },
+    "spend": null
+  },
+  "catalogue_snapshot_ref": null,
+  "command": "select",
+  "payload": {
+    "model": "acme/m1",
+    "groups": [
+      {
+        "shape_hash": "81018eb52362",
+        "ranked": [
+          {
+            "endpoint_key": "acme/fp8",
+            "per_need": {
+              "reasoning-off": "no_violation_observed"
+            },
+            "counts": {
+              "reasoning-off": {
+                "k": 0,
+                "n": 12,
+                "n_applicable": 12,
+                "measurable_share": 1.0
+              }
+            },
+            "not_rankable": null,
+            "worst_upper": 0.22092219194555585,
+            "price": null,
+            "flags_elsewhere": []
+          }
+        ],
+        "below": [],
+        "insufficient": [],
+        "excluded": [
+          {
+            "endpoint_key": "bravo/int4",
+            "per_need": {
+              "reasoning-off": "flagged"
+            },
+            "counts": {
+              "reasoning-off": {
+                "k": 3,
+                "n": 12,
+                "n_applicable": 12,
+                "measurable_share": 1.0
+              }
+            },
+            "not_rankable": null,
+            "worst_upper": 0.5273266035603439,
+            "price": null,
+            "flags_elsewhere": []
+          }
+        ]
+      }
+    ],
+    "meaning": "ordered by the worst-case violation rate the evidence allows, then by endpoint \u2014 not by quality"
+  }
+}

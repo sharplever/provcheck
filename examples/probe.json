@@ -1,0 +1,1629 @@
+{
+  "schema_version": "1.1.0",
+  "tool_version": "0.1.0",
+  "result_id": "00000000-0000-4000-8000-000000000001",
+  "notice": "private: contains account-linkable ids \u2014 do not publish",
+  "completion": {
+    "status": "complete",
+    "reason": null
+  },
+  "run": {
+    "started": "2026-11-25T12:00:00.250000Z",
+    "finished": "2026-11-25T12:00:08.750000Z",
+    "args": {
+      "command": "probe",
+      "dry_run": "no",
+      "calls": "8",
+      "arms": "default",
+      "attribution": "off",
+      "allow_byok": "yes",
+      "shape": "builtin:short-text",
+      "policy": "no",
+      "think_tags": "on"
+    },
+    "thresholds": {
+      "rules_version": 2,
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": {
+      "a31d115fbc81": "{\"v\":1,\"length_class\":\"short\",\"max_tokens_bucket\":\"le256\",\"reasoning_enabled\":false,\"reasoning_encoding\":\"enabled:false\",\"response_format\":\"none\",\"streaming\":false,\"tools\":false}"
+    },
+    "spend": {
+      "cap": "1",
+      "confirmed": "0.00016",
+      "reserved": "0",
+      "unresolved": "0",
+      "byok_subtotal": "0",
+      "over_limit": "false",
+      "currency": "USD",
+      "scope": "aggregator spend as reserved"
+    }
+  },
+  "catalogue_snapshot_ref": {
+    "model": "labx/alpha-70b",
+    "fetched_at": "2026-11-25T12:00:00.500000+00:00",
+    "sha256": "e042b5f4d45321d2cc37059bdc47ad1b72c41b9fdaec846aea0bab3cfb0a2137"
+  },
+  "command": "probe",
+  "payload": {
+    "calls": [
+      {
+        "call_id": "gen-1",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:01Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "d23f7d686378",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-10",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:05.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "80d5c9e87666",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-11",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:06Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "9e467317ac7e",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-12",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:06.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "e116c67b0885",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-13",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:07Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "17f7f7ea7104",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-14",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:07.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "3f48d0c03e06",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-15",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:08Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "e492a54aaad2",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-16",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:08.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "b2968137dd49",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-2",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:01.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "fe44b4b69a14",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-3",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:02Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "b597083d462a",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-4",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:02.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "5935bb61ab92",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-5",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:03Z",
+        "model": "labx/alpha-70b",
+        "provider": "bravo",
+        "endpoint": "bravo/bf16",
+        "endpoint_key": "bravo/bf16",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "e77e5fa56810",
+          "observed": "bravo/bf16",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "not_honoured",
+            "qualifier": "promised",
+            "severe": true,
+            "label": null,
+            "reason": "reasoning share above threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.6,
+          "usage_ratio": 26.666666666666668,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-6",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:03.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "2b5a3e4ade12",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-7",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:04Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "341518f9e00f",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-8",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:04.500000Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "da13d33948b3",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      },
+      {
+        "call_id": "gen-9",
+        "call_id_synthesised": false,
+        "source": "openrouter",
+        "collected_at": "2026-11-25T12:00:05Z",
+        "model": "labx/alpha-70b",
+        "provider": "acme",
+        "endpoint": "acme/fp8",
+        "endpoint_key": "acme/fp8",
+        "endpoint_confirmed": true,
+        "shape_hash": "a31d115fbc81",
+        "attrs": {
+          "prompt_hash": "b009bae48180",
+          "observed": "acme/fp8",
+          "byok": false,
+          "usage_cost": "0.00002",
+          "cost_ratio": 2.0,
+          "no_route": false,
+          "max_tokens": 256,
+          "temperature": null,
+          "seed": null,
+          "system_prompt": false,
+          "arm": "default"
+        },
+        "outcomes": {
+          "reasoning_off": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "reasoning share within threshold"
+          },
+          "max_tokens": {
+            "cls": "honoured",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "output within cap"
+          },
+          "structured_output": {
+            "cls": "excluded",
+            "qualifier": null,
+            "severe": false,
+            "label": null,
+            "reason": "structured output not requested"
+          }
+        },
+        "answers": "answered",
+        "info": {
+          "finish_reason": "stop",
+          "reasoning_share": 0.0,
+          "usage_ratio": 8.0,
+          "stop_overrun": null,
+          "latency_ms": 250,
+          "prompt_tokens": 40,
+          "null_reasons": {
+            "stop_overrun": "no stop sequence supplied"
+          }
+        }
+      }
+    ],
+    "keys": [
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": null,
+        "n_shapes": 1,
+        "check": "reasoning_off",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "reasoning_off",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": null,
+        "n_shapes": 1,
+        "check": "max_tokens",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "max_tokens",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": null,
+        "n_shapes": 0,
+        "check": "structured_output",
+        "n_total": 8,
+        "n_applicable": 0,
+        "n_measurable": 0,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "excluded": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "insufficient_evidence",
+        "reason": "no applicable calls",
+        "upper": null,
+        "miss": {
+          "0.10": [
+            1.0,
+            1.0
+          ],
+          "0.25": [
+            1.0,
+            1.0
+          ],
+          "0.50": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "acme/fp8",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "structured_output",
+        "n_total": 8,
+        "n_applicable": 0,
+        "n_measurable": 0,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "excluded": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "insufficient_evidence",
+        "reason": "no applicable calls",
+        "upper": null,
+        "miss": {
+          "0.10": [
+            1.0,
+            1.0
+          ],
+          "0.25": [
+            1.0,
+            1.0
+          ],
+          "0.50": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.0,
+          "usage_ratio_median": 8.0,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": null,
+        "n_shapes": 1,
+        "check": "reasoning_off",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 8,
+        "k_severe": 8,
+        "classes": {
+          "not_honoured": 8
+        },
+        "qualifiers": {
+          "promised": 8
+        },
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "flagged",
+        "reason": null,
+        "upper": 1.0,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "reasoning_off",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 8,
+        "k_severe": 8,
+        "classes": {
+          "not_honoured": 8
+        },
+        "qualifiers": {
+          "promised": 8
+        },
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "flagged",
+        "reason": null,
+        "upper": 1.0,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": null,
+        "n_shapes": 1,
+        "check": "max_tokens",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "max_tokens",
+        "n_total": 8,
+        "n_applicable": 8,
+        "n_measurable": 8,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "honoured": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "no_violation_observed",
+        "reason": null,
+        "upper": 0.3123439780663678,
+        "miss": {
+          "0.10": [
+            0.4304672100000001,
+            0.8131047300000002
+          ],
+          "0.25": [
+            0.1001129150390625,
+            0.3670806884765625
+          ],
+          "0.50": [
+            0.00390625,
+            0.03515625
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": null,
+        "n_shapes": 0,
+        "check": "structured_output",
+        "n_total": 8,
+        "n_applicable": 0,
+        "n_measurable": 0,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "excluded": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "insufficient_evidence",
+        "reason": "no applicable calls",
+        "upper": null,
+        "miss": {
+          "0.10": [
+            1.0,
+            1.0
+          ],
+          "0.25": [
+            1.0,
+            1.0
+          ],
+          "0.50": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      },
+      {
+        "model": "labx/alpha-70b",
+        "endpoint_key": "bravo/bf16",
+        "shape_hash": "a31d115fbc81",
+        "n_shapes": 1,
+        "check": "structured_output",
+        "n_total": 8,
+        "n_applicable": 0,
+        "n_measurable": 0,
+        "k_not": 0,
+        "k_severe": 0,
+        "classes": {
+          "excluded": 8
+        },
+        "qualifiers": {},
+        "labels": {},
+        "unmeasurable_reasons": {},
+        "answers": {
+          "answered": 8
+        },
+        "verdict": "insufficient_evidence",
+        "reason": "no applicable calls",
+        "upper": null,
+        "miss": {
+          "0.10": [
+            1.0,
+            1.0
+          ],
+          "0.25": [
+            1.0,
+            1.0
+          ],
+          "0.50": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_day": "2026-11-25",
+        "last_day": "2026-11-25",
+        "info_summary": {
+          "reasoning_share_median": 0.6,
+          "usage_ratio_median": 26.666666666666668,
+          "latency_ms_median": 250.0,
+          "finish_reason:stop": 8
+        }
+      }
+    ],
+    "measurable_share": {
+      "reasoning_off": 1.0,
+      "max_tokens": 1.0,
+      "structured_output": null
+    },
+    "label": "public probe: special-casing possible",
+    "plan": {
+      "shape": "builtin:short-text",
+      "arms": [
+        "default"
+      ],
+      "calls_per_endpoint": 8,
+      "planned": 16,
+      "posts": 16,
+      "reservation_per_call": {
+        "acme/fp8": "0.004301",
+        "bravo/bf16": "0.004301"
+      },
+      "skipped": [],
+      "no_route": [],
+      "paid_refused": {}
+    },
+    "endpoints": [
+      {
+        "tag": "acme/fp8",
+        "provider_name": "acme",
+        "quantization": "fp8",
+        "service_tier": null,
+        "supported_parameters": [
+          "max_tokens",
+          "reasoning",
+          "response_format"
+        ],
+        "price_prompt": "0.000001",
+        "price_completion": "0.000004",
+        "max_completion_tokens": 1000
+      },
+      {
+        "tag": "bravo/bf16",
+        "provider_name": "bravo",
+        "quantization": "bf16",
+        "service_tier": null,
+        "supported_parameters": [
+          "max_tokens",
+          "reasoning",
+          "response_format"
+        ],
+        "price_prompt": "0.000001",
+        "price_completion": "0.000004",
+        "max_completion_tokens": 1000
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+exit 1
+--- stdout
+provcheck check: 24 calls, 6 per-shape keys, 1 flagged per-shape keys (pooled rows flagged: 1, for reading only)
+acme/m1  acme/fp8  pooled  reasoning_off  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05  [pooled across 1 shape; for reading only]
+acme/m1  acme/fp8  81018eb52362  reasoning_off  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05
+acme/m1  acme/fp8  pooled  max_tokens  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05  [pooled across 1 shape; for reading only]
+acme/m1  acme/fp8  81018eb52362  max_tokens  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05
+acme/m1  acme/fp8  pooled  structured_output  insufficient evidence  k/n 0/0  measurable 0/0  upper n/a  miss@10% 1.00-1.00  miss@25% 1.00-1.00  miss@50% 1.00-1.00  days 2026-01-05..2026-01-05  [pooled across 0 shapes; for reading only]  (no applicable calls)
+acme/m1  acme/fp8  81018eb52362  structured_output  insufficient evidence  k/n 0/0  measurable 0/0  upper n/a  miss@10% 1.00-1.00  miss@25% 1.00-1.00  miss@50% 1.00-1.00  days 2026-01-05..2026-01-05  (no applicable calls)
+acme/m1  bravo/int4  pooled  reasoning_off  flagged  k/n 3/12  measurable 12/12  upper 0.53  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05  [pooled across 1 shape; for reading only]
+acme/m1  bravo/int4  81018eb52362  reasoning_off  flagged  k/n 3/12  measurable 12/12  upper 0.53  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05
+acme/m1  bravo/int4  pooled  max_tokens  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05  [pooled across 1 shape; for reading only]
+acme/m1  bravo/int4  81018eb52362  max_tokens  no violation observed  k/n 0/12  measurable 12/12  upper 0.22  miss@10% 0.28-0.66  miss@25% 0.03-0.16  miss@50% 0.00-0.00  days 2026-01-05..2026-01-05
+acme/m1  bravo/int4  pooled  structured_output  insufficient evidence  k/n 0/0  measurable 0/0  upper n/a  miss@10% 1.00-1.00  miss@25% 1.00-1.00  miss@50% 1.00-1.00  days 2026-01-05..2026-01-05  [pooled across 0 shapes; for reading only]  (no applicable calls)
+acme/m1  bravo/int4  81018eb52362  structured_output  insufficient evidence  k/n 0/0  measurable 0/0  upper n/a  miss@10% 1.00-1.00  miss@25% 1.00-1.00  miss@50% 1.00-1.00  days 2026-01-05..2026-01-05  (no applicable calls)
+measurable share (measurable / applicable calls), and the reasons for the rest:
+  reasoning_off: 24/24 measurable (100%)
+  max_tokens: 24/24 measurable (100%)
+  structured_output: 0/0 measurable; not applicable: structured output not requested 24
+answers: answered 24
+informational, no verdict: reasoning share median 0.00; usage ratio median 1.03; latency median 514 ms
+--- stderr

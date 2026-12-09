@@ -1,0 +1,99 @@
+exit 3
+--- stdout
+{
+  "schema_version": "1.1.0",
+  "tool_version": "0.1.0",
+  "result_id": "<volatile>",
+  "notice": "private: contains account-linkable ids \u2014 do not publish",
+  "completion": {
+    "status": "complete",
+    "reason": null
+  },
+  "run": {
+    "started": "<volatile>",
+    "finished": "<volatile>",
+    "args": {
+      "command": "select",
+      "need": "json",
+      "top": "none",
+      "merge": "false",
+      "ignore_other_flags": "false",
+      "think_tags": "on",
+      "json": "stdout"
+    },
+    "thresholds": {
+      "rules_version": 2,
+      "reasoning_share_above": 0.1,
+      "min_reasoning_tokens": 32,
+      "severe_share_at_least": 0.5,
+      "flag_at_k_not": 2,
+      "flag_at_k_severe": 1,
+      "n_min": 8,
+      "confidence": 0.95,
+      "max_tokens_tolerance": 0
+    },
+    "shapes": {
+      "81018eb52362": "{\"v\":1,\"length_class\":\"long\",\"max_tokens_bucket\":\"le1024\",\"reasoning_enabled\":false,\"reasoning_encoding\":\"enabled:false\",\"response_format\":\"none\",\"streaming\":false,\"tools\":false}"
+    },
+    "spend": null
+  },
+  "catalogue_snapshot_ref": null,
+  "command": "select",
+  "payload": {
+    "model": "acme/m1",
+    "groups": [
+      {
+        "shape_hash": "81018eb52362",
+        "ranked": [],
+        "below": [],
+        "insufficient": [
+          {
+            "endpoint_key": "acme/fp8",
+            "per_need": {
+              "json": "insufficient_evidence"
+            },
+            "counts": {
+              "json": {
+                "k": 0,
+                "n": 0,
+                "n_applicable": 0,
+                "measurable_share": null
+              }
+            },
+            "not_rankable": null,
+            "worst_upper": null,
+            "price": null,
+            "flags_elsewhere": [],
+            "not_rankable_code": null
+          }
+        ],
+        "excluded": [
+          {
+            "endpoint_key": "bravo/int4",
+            "per_need": {
+              "json": "insufficient_evidence"
+            },
+            "counts": {
+              "json": {
+                "k": 0,
+                "n": 0,
+                "n_applicable": 0,
+                "measurable_share": null
+              }
+            },
+            "not_rankable": null,
+            "worst_upper": null,
+            "price": null,
+            "flags_elsewhere": [
+              "reasoning-off in shape 81018eb52362"
+            ],
+            "not_rankable_code": null
+          }
+        ]
+      }
+    ],
+    "meaning": "ordered by the worst-case violation rate the evidence allows, then by price \u2014 not by quality",
+    "labels": []
+  }
+}
+--- stderr

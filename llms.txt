@@ -1,0 +1,33 @@
+# provcheck
+
+> Check whether LLM provider endpoints honour the request parameters you send them (reasoning off, max_tokens, JSON output), offline, from your call logs.
+
+provcheck is a command-line tool and Python library (`pip install provcheck`). `check`, `select`, `report` and `schema` work offline on logs and saved results; paid calls are off in version 0.1. Nothing is stable in 0.1. Exit codes: 0 nothing flagged, 1 something flagged, 3 evidence incomplete, 2 refused or failed.
+
+## Docs
+
+- [Quickstart](https://github.com/sharplever/provcheck/blob/main/docs/index.md): install, the first command and its output
+- [check](https://github.com/sharplever/provcheck/blob/main/docs/check.md): judge call logs; options and exit codes
+- [Input formats](https://github.com/sharplever/provcheck/blob/main/docs/input-formats.md): the CSV and LiteLLM log formats
+- [Verdicts](https://github.com/sharplever/provcheck/blob/main/docs/verdicts.md): the four verdicts and their thresholds
+- [select](https://github.com/sharplever/provcheck/blob/main/docs/select.md): rank endpoints from saved results
+- [report](https://github.com/sharplever/provcheck/blob/main/docs/report.md): the public report and its policy
+- [Publishing results](https://github.com/sharplever/provcheck/blob/main/docs/publication.md): what to do before naming a provider
+- [probe](https://github.com/sharplever/provcheck/blob/main/docs/probe.md): plan test requests (dry run only in 0.1)
+- [watch](https://github.com/sharplever/provcheck/blob/main/docs/watch.md): compare against a baseline, for cron
+- [schema](https://github.com/sharplever/provcheck/blob/main/docs/schema.md): the JSON Schema of the `--json` result files
+- [Limits](https://github.com/sharplever/provcheck/blob/main/docs/limits.md): what the results cannot tell you
+
+## Machine-readable
+
+- [Result schema 1.1.0](https://github.com/sharplever/provcheck/blob/main/src/provcheck/schemas/envelope-1.1.0.json): also printed by `provcheck schema`
+- [Result schema 1.0.0](https://github.com/sharplever/provcheck/blob/main/src/provcheck/schemas/envelope-1.0.0.json)
+- [Example log](https://github.com/sharplever/provcheck/blob/main/examples/logs/quickstart.csv): input of the quickstart
+- [Example result](https://github.com/sharplever/provcheck/blob/main/examples/check.json): what `check --json` writes
+
+## Optional
+
+- [AGENTS.md](https://github.com/sharplever/provcheck/blob/main/AGENTS.md): install, run, test, and what not to run
+- [Examples](https://github.com/sharplever/provcheck/tree/main/examples): inputs and expected outputs; the saved files can be read offline, `probe --dry-run` and `watch` need network access and `OPENROUTER_API_KEY`
+- [Changelog](https://github.com/sharplever/provcheck/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/sharplever/provcheck/blob/main/CONTRIBUTING.md)

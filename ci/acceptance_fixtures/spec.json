@@ -1,0 +1,75 @@
+{
+ "about": "Synthetic acceptance inputs for provcheck 0.1: planted endpoint groups and the canary log. Every provider and model is invented. The criteria (rates, tool thresholds, exit-code matrix) are constants in acceptance.py, not here.",
+ "rates": {
+  "groups": [
+   {
+    "name": "two of twelve",
+    "endpoints": 6,
+    "n": 12,
+    "violating": 2,
+    "severe": 0,
+    "expect_flagged": true
+   },
+   {
+    "name": "three of twelve",
+    "endpoints": 6,
+    "n": 12,
+    "violating": 3,
+    "severe": 0,
+    "expect_flagged": true
+   },
+   {
+    "name": "six of twelve",
+    "endpoints": 6,
+    "n": 12,
+    "violating": 6,
+    "severe": 0,
+    "expect_flagged": true
+   },
+   {
+    "name": "one severe of twelve",
+    "endpoints": 6,
+    "n": 12,
+    "violating": 1,
+    "severe": 1,
+    "expect_flagged": true
+   },
+   {
+    "name": "two of eight",
+    "endpoints": 4,
+    "n": 8,
+    "violating": 2,
+    "severe": 0,
+    "expect_flagged": true
+   },
+   {
+    "name": "one non-severe of twelve",
+    "endpoints": 6,
+    "n": 12,
+    "violating": 1,
+    "severe": 0,
+    "expect_flagged": false
+   },
+   {
+    "name": "none of twelve",
+    "endpoints": 12,
+    "n": 12,
+    "violating": 0,
+    "severe": 0,
+    "expect_flagged": false
+   },
+   {
+    "name": "none of eight",
+    "endpoints": 6,
+    "n": 8,
+    "violating": 0,
+    "severe": 0,
+    "expect_flagged": false
+   }
+  ]
+ },
+ "canary": {
+  "calls": 12,
+  "violating": 3
+ }
+}

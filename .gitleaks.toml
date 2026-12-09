@@ -1,0 +1,12 @@
+# gitleaks configuration: the default rules plus the credential shapes this project handles.
+# Run with --redact so a finding never prints the secret itself.
+title = "provcheck"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-(?:v1-)?[A-Za-z0-9_-]{16,}'''
+keywords = ["sk-or-"]
