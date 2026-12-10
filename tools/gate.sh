@@ -16,6 +16,8 @@
 #   PROVCHECK_TWINE                  twine to run (default: the pinned venv's twine, else uv tool run)
 # Any of these unset: the gate fails. A skipped step fails. PROVCHECK_GATE_ONLY is refused.
 set -u -o pipefail
+# Every step uses the checkout's own environment; only the newer-Python steps name their own.
+unset UV_PROJECT_ENVIRONMENT
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 R=${1:-$here}
 cd "$R" || exit 2
@@ -99,8 +101,9 @@ shellcheck_scan() {
 pytest_under() { # python version, e.g. 3.14
   local v=$1
   uv python find --offline "$v" > /dev/null 2>&1 || { echo "Python $v is not installed"; return 77; }
+  # The suite itself runs `uv run` in scratch checkouts; unset here, so those never re-sync this environment.
   UV_PROJECT_ENVIRONMENT="$TMP/venv-$v" uv run --offline --python "$v" \
-    pytest -q -W error -p no:cacheprovider
+    env -u UV_PROJECT_ENVIRONMENT pytest -q -W error -p no:cacheprovider
 }
 gitleaks_scan() {
   command -v gitleaks > /dev/null || return 77
