@@ -35,7 +35,7 @@ def test_gate_reports_the_failing_step(tmp_path: Path) -> None:
         "import os\n", encoding="utf-8"
     )  # ruff F401: unused import
     # Normal mode, whatever gate settings a release-mode gate run has in the environment.
-    env = {k: v for k, v in os.environ.items() if not k.startswith("PROVCHECK_")}
+    env = _scratch_env()
     env["PROVCHECK_GATE_ONLY"] = "ruff private-scrub"
     result = subprocess.run(  # noqa: S603 - fixed argv, a script of this repository
         ["bash", str(repo / "tools" / "gate.sh")],  # noqa: S607 - bash from PATH
@@ -84,8 +84,25 @@ RELEASE_STEPS = [
 ]
 
 
+def _scratch_env() -> dict[str, str]:
+    """The environment for a normal-mode gate in a scratch checkout.
+
+    No gate settings of a release run, and no caller's uv project environment: a nested
+    `uv run` would re-sync the environment that runs the suite.
+    """
+    return {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("PROVCHECK_") and k != "UV_PROJECT_ENVIRONMENT"
+    }
+
+
 def _git_env(home: Path) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("GIT_") and k != "UV_PROJECT_ENVIRONMENT"
+    }
     env.update(
         GIT_CONFIG_GLOBAL="/dev/null",
         GIT_CONFIG_NOSYSTEM="1",
@@ -485,6 +502,9 @@ def test_a_newer_python_step_runs_the_suite_offline_in_its_own_environment(tmp_p
         )
         assert args.startswith("run --offline --python")
         assert args.endswith("pytest -q -W error -p no:cacheprovider")  # no coverage
+        # The suite's own nested `uv run` (the docs-step test) must not inherit, and so re-sync,
+        # the environment this step runs in.
+        assert " env -u UV_PROJECT_ENVIRONMENT pytest " in f" {args} "
         assert "--cov" not in args
 
 
@@ -500,3 +520,14 @@ def test_a_missing_newer_python_is_a_skip_in_normal_mode_and_a_failure_in_releas
     release = box.run(fake)
     assert release.returncode != 0, release.stdout
     assert "GATE FAIL: pytest-3.14" in box.log_text()
+
+
+def test_no_scratch_run_inherits_the_callers_uv_project_environment(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # A nested `uv run` in a scratch checkout would re-sync the environment running the suite.
+    monkeypatch.setenv("UV_PROJECT_ENVIRONMENT", str(tmp_path / "outer-venv"))
+    assert "UV_PROJECT_ENVIRONMENT" not in _git_env(tmp_path)
+    assert "UV_PROJECT_ENVIRONMENT" not in _scratch_env()
+    text = (ROOT / "tools" / "gate.sh").read_text(encoding="utf-8")
+    assert re.search(r"^unset UV_PROJECT_ENVIRONMENT\b", text, flags=re.M)
