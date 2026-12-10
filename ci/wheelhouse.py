@@ -84,16 +84,21 @@ def _wheel_tag(dist: metadata.Distribution) -> str:
     parts = [t.split("-") for t in tags]
     if any(len(p) != 3 for p in parts):
         raise WheelhouseError(f"{dist.metadata['Name']}: malformed Tag in WHEEL: {tags}")
-    tag = "-".join(".".join(sorted({p[i] for p in parts})) for i in range(3))
+    # Older build tools write one compressed Tag line (a.b-none-x.y); expand every line first.
+    listed = {tag for p in parts for tag in _expand(p)}
+    tag = "-".join(".".join(sorted({t.split("-")[i] for t in listed})) for i in range(3))
     # A compressed tag means every combination of its columns; it must name exactly the WHEEL's set.
-    cols = [c.split(".") for c in tag.split("-")]
-    expanded = {f"{a}-{b}-{c}" for a in cols[0] for b in cols[1] for c in cols[2]}
-    if expanded != set(tags):
+    if _expand(tag.split("-")) != listed:
         raise WheelhouseError(
             f"{dist.metadata['Name']}: its WHEEL tags {sorted(tags)} cannot be stated exactly "
             "in one wheel filename"
         )
     return tag
+
+
+def _expand(columns: list[str]) -> set[str]:
+    cols = [c.split(".") for c in columns]
+    return {f"{a}-{b}-{c}" for a in cols[0] for b in cols[1] for c in cols[2]}
 
 
 def refuse_unregistered(dist: metadata.Distribution) -> None:

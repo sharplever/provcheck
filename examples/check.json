@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "tool_version": "0.1.0",
+  "tool_version": "0.1.1",
   "result_id": "34cb3605-d1c7-4c43-8170-143bcf5a57f1",
   "notice": "private: contains account-linkable ids \u2014 do not publish",
   "completion": {

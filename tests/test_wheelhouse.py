@@ -142,6 +142,11 @@ def test_a_member_name_with_a_comma_is_quoted_in_record(tmp_path: Path) -> None:
             ("cp312-cp312-manylinux_2_17_x86_64", "cp312-cp312-manylinux2014_x86_64"),
             "cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64",
         ),
+        # Older build tools write one compressed Tag line (pydantic-core 2.18 at our floor).
+        (
+            ("cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64",),
+            "cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64",
+        ),
     ],
 )
 def test_the_wheel_filename_keeps_every_tag_of_the_wheel_file(
@@ -207,6 +212,18 @@ def test_a_tag_set_the_filename_cannot_state_exactly_is_refused(tmp_path: Path) 
     out.mkdir()
     module = wheelhouse_module()
     dist = _fake_dist(tmp_path / "site", tags=("cp312-cp312-win_amd64", "cp313-cp313-win_amd64"))
+    with pytest.raises(module.WheelhouseError, match="cannot be stated"):
+        module.repack(dist, out)
+    assert list(out.iterdir()) == []
+
+
+def test_a_compressed_tag_line_that_varies_two_columns_is_still_refused(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    out.mkdir()
+    module = wheelhouse_module()
+    dist = _fake_dist(
+        tmp_path / "site", tags=("cp312-cp312-win_amd64", "cp313.cp312-cp313-win_amd64")
+    )
     with pytest.raises(module.WheelhouseError, match="cannot be stated"):
         module.repack(dist, out)
     assert list(out.iterdir()) == []

@@ -7,7 +7,7 @@ schema mode return valid JSON. It reads logs of calls you have already made, jud
 call, and gives a verdict per model, endpoint, request shape and check, with the counts, an
 exact upper bound on the violation rate and miss ranges.
 
-This is version 0.1.0: nothing is stable, and the command line, the Python API
+This is version 0.1.1: nothing is stable, and the command line, the Python API
 (`provcheck.api`) and the thresholds may change. See [Limits](limits.md).
 
 ## Install from source

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "provcheck"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check whether LLM provider endpoints honour the request parameters you send them (reasoning off, max_tokens, JSON output), offline, from your call logs."
 readme = "README.md"
 requires-python = ">=3.11"

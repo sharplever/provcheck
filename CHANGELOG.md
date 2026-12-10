@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [0.1.1] - UNRELEASED
+
+### Fixed
+
+- An answer nested more than 500 levels deep is now always judged "content too deep" (unmeasurable) in JSON mode and JSON schema mode. Before, the verdict depended on the Python version and could come out as "not honoured".
+- Result files and `check --json` output now write whole numbers (thresholds, counts) without a decimal point with every supported pydantic release, including the declared minimum, 2.7.
+
+
 ## [0.1.0] - 2026-12-09
 
 No earlier version was published. The "Changed" and "Fixed" sections below describe differences from unreleased development builds.

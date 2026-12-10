@@ -2,7 +2,7 @@
 
 ## Status
 
-This is version 0.1.0. Nothing is stable: the command line, the Python API
+This is version 0.1.1. Nothing is stable: the command line, the Python API
 (`provcheck.api`) and the thresholds may change.
 
 `check`, `select`, `report` and `schema` work offline: they read logs and saved results you

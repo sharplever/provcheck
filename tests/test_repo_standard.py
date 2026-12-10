@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_version() -> None:
-    assert provcheck.__version__ == "0.1.0"
+    assert provcheck.__version__ == "0.1.1"
 
 
 def test_tool_error_exported() -> None:

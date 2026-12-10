@@ -96,7 +96,9 @@ def test_the_checkout_path_in_a_metadata_member_fails() -> None:
     def plant(tree: Path) -> None:
         text = (tree / "pyproject.toml").read_text(encoding="utf-8")
         old = 'description = "Check whether'
-        new = f'description = "Built in {tree}; check whether'
+        # A TOML basic string: a Windows path's backslashes (C:\\Users) must be escaped.
+        escaped = str(tree).replace("\\", "\\\\")
+        new = f'description = "Built in {escaped}; check whether'
         (tree / "pyproject.toml").write_text(text.replace(old, new, 1), encoding="utf-8")
 
     wheel, sdist = build_variant(plant)
