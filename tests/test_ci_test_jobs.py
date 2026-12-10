@@ -41,3 +41,11 @@ def test_the_minimum_versions_job_caches_the_locked_docs_group() -> None:
         "uv sync --locked --only-group docs" in str(s.get("run", ""))
         for s in _steps_before_pytest("minimum-versions")
     )
+
+
+def test_no_step_needs_unzip() -> None:
+    # The hosted Windows image of 2026-12-07 no longer ships unzip; the gitleaks step there
+    # failed with "unzip: command not found" before any test ran.
+    for name, job in CI["jobs"].items():
+        for step in job.get("steps", []):
+            assert "unzip " not in str(step.get("run", "")), name

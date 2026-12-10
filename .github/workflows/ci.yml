@@ -181,7 +181,8 @@ jobs:
               f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
               curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
               echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
-              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+              # zipfile: the hosted Windows image of 2026-12-07 has no unzip.
+              python -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extract("gitleaks.exe", sys.argv[2])' "$RUNNER_TEMP/$f" "$bin" ;;
             *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
           esac
           echo "$bin" >> "$GITHUB_PATH"
@@ -242,7 +243,8 @@ jobs:
               f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
               curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
               echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
-              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+              # zipfile: the hosted Windows image of 2026-12-07 has no unzip.
+              python -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extract("gitleaks.exe", sys.argv[2])' "$RUNNER_TEMP/$f" "$bin" ;;
             *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
           esac
           echo "$bin" >> "$GITHUB_PATH"
@@ -300,7 +302,8 @@ jobs:
               f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
               curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
               echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
-              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+              # zipfile: the hosted Windows image of 2026-12-07 has no unzip.
+              python -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extract("gitleaks.exe", sys.argv[2])' "$RUNNER_TEMP/$f" "$bin" ;;
             *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
           esac
           echo "$bin" >> "$GITHUB_PATH"
@@ -361,7 +364,8 @@ jobs:
               f="gitleaks_${GITLEAKS_VERSION}_windows_x64.zip"
               curl -sSfL -o "$RUNNER_TEMP/$f" "$base/$f"
               echo "$GITLEAKS_SHA256_WINDOWS_X64  $RUNNER_TEMP/$f" | sha256sum -c -
-              unzip -q -o "$RUNNER_TEMP/$f" gitleaks.exe -d "$bin" ;;
+              # zipfile: the hosted Windows image of 2026-12-07 has no unzip.
+              python -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extract("gitleaks.exe", sys.argv[2])' "$RUNNER_TEMP/$f" "$bin" ;;
             *) echo "no pinned gitleaks for $RUNNER_OS"; exit 1 ;;
           esac
           echo "$bin" >> "$GITHUB_PATH"
