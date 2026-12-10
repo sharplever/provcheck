@@ -1,5 +1,5 @@
 # The declared floors of the runtime dependencies and the `schema` extra, installed exactly
 # by the minimum-versions CI job (pyproject.toml is the source of these numbers).
 pydantic==2.7.0
-httpx==0.27.0
+httpx==0.29.0
 jsonschema==4.18.0
