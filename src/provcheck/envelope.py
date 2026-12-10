@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, TypeAdapter, Val
 
 from provcheck.checks import max_tokens, reasoning_off
 from provcheck.core.aggregate import CallEvidence, KeyResult, check_identity
-from provcheck.core.model import CallClass, Qualifier, Source, Verdict
+from provcheck.core.model import CallClass, Number, Qualifier, Source, Verdict
 from provcheck.core.provenance import MEASURED, provenance
 from provcheck.errors import InputError
 from provcheck.io import PathLike, read_text
@@ -173,7 +173,7 @@ class Run(_Strict):
     started: datetime
     finished: datetime
     args: dict[str, str]  # allowlisted: command, format, flags; never a file path
-    thresholds: dict[str, float | int]
+    thresholds: dict[str, Number]
     shapes: dict[str, str]  # shape hash -> canonical encoding
     # Filled by paid runs; an open object so a later 1.x result that does is still readable.
     spend: dict[str, object] | None = None
@@ -481,7 +481,7 @@ class ReportPayload(_Strict):
 
 class PublicRun(_Strict):
     args: dict[str, str]  # exactly {"command": "report"}
-    thresholds: dict[str, float | int]
+    thresholds: dict[str, Number]
     shapes: list[PublicShape]  # only the shapes the rows use
 
 

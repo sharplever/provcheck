@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "provcheck"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check whether LLM provider endpoints honour the request parameters you send them (reasoning off, max_tokens, JSON output), offline, from your call logs."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -96,6 +96,7 @@ exclude = [
     "tests/test_allowed_signers.py",
     "tests/test_changelog_date.py",
     "tests/test_ci_never_publishes.py",
+    "tests/test_ci_test_jobs.py",
     "tests/test_docs_site.py",
     "tests/test_export_public.py",
     "tests/test_gate.py",
@@ -110,6 +111,7 @@ exclude = [
     "tests/test_sdist_config.py",
     "tests/test_smoke_dist.py",
     "tests/test_version.py",
+    "tests/test_wheelhouse.py",
 ]
 
 [tool.hatch.build.targets.wheel]

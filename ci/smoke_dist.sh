@@ -4,8 +4,12 @@
 # one (built from the sdist), both in a temporary directory outside the checkout. In each:
 # `provcheck --version` equals the version in the wheel's METADATA, `--help`, `schema`, and the
 # quickstart of the docs on the synthetic FIXTURE (default: the quickstart log next to this
-# script), copied to a scratch directory first. Dependencies come from the local cache when
-# possible, else from the package index. Exit 0 only if every step of both passes.
+# script), copied to a scratch directory first. Nothing is fetched and nothing is read from uv's
+# cache: dependencies (and the sdist's build backend) come from a wheelhouse, a directory of
+# wheels given with --no-index --find-links. PROVCHECK_WHEELHOUSE names a ready one; otherwise
+# one is built here by ci/wheelhouse.py from the environment of the `python3` on PATH (run this
+# script under `uv run`). Unless PROVCHECK_UNLOCKED_ENV is set, that environment must be the one
+# uv.lock describes. Exit 0 only if every step of both passes.
 set -u -o pipefail
 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
   echo "usage: smoke_dist.sh WHEEL SDIST [FIXTURE]" >&2
@@ -71,10 +75,19 @@ version=$meta
 [ -n "$version" ] || { echo "FAIL: no Version in the wheel's METADATA" >&2; exit 1; }
 echo "wheel METADATA version: $version"
 
+wheelhouse=${PROVCHECK_WHEELHOUSE:-}
+if [ -z "$wheelhouse" ]; then
+  wheelhouse=$TMP/wheelhouse
+  lock=()
+  if [ -z "${PROVCHECK_UNLOCKED_ENV:-}" ] && [ -f "$root/uv.lock" ]; then lock=(--lock "$root/uv.lock"); fi
+  python3 -I "$here/wheelhouse.py" "$wheelhouse" ${lock[@]+"${lock[@]}"} > "$TMP/wheelhouse.log" 2>&1 \
+    || { cat "$TMP/wheelhouse.log" >&2; echo "FAIL: cannot build the wheelhouse" >&2; exit 2; }
+fi
+[ -d "$wheelhouse" ] || { echo "FAIL: not a directory: $wheelhouse" >&2; exit 2; }
+wheelhouse=$(cd "$wheelhouse" && pwd -P)
 pip_install() { # venv, args...
   local venv=$1; shift
-  uv pip install -q --python "$venv/bin/python" --offline "$@" 2> /dev/null \
-    || uv pip install -q --python "$venv/bin/python" "$@"
+  uv pip install -q --python "$venv/bin/python" --offline --no-index --find-links "$wheelhouse" "$@"
 }
 
 smoke_one() { # label, artifact

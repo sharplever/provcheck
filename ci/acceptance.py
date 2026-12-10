@@ -123,20 +123,45 @@ def clean_env() -> dict[str, str]:
     return {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
 
 
-def run(cmd: list[str], cwd: Path, timeout: int = 1800) -> subprocess.CompletedProcess[str]:
+def run(
+    cmd: list[str], cwd: Path, timeout: int = 1800, extra_env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(  # noqa: S603 - fixed argv built by this script
-        cmd, cwd=cwd, capture_output=True, text=True, check=False, timeout=timeout, env=clean_env()
+        cmd,
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=timeout,
+        env={**clean_env(), **(extra_env or {})},
     )
 
 
-def make_venv(wheel: Path, scratch: Path) -> Path:
+def make_wheelhouse(scratch: Path) -> Path:
+    """The wheels (runtime dependencies, build backend) every install below uses: repacked from
+    this interpreter's environment, which must be the locked one unless PROVCHECK_UNLOCKED_ENV."""
+    sys.path.insert(0, str(HERE))
+    import wheelhouse
+
+    lock = HERE.parent / "uv.lock"
+    use_lock = lock if lock.is_file() and not os.environ.get("PROVCHECK_UNLOCKED_ENV") else None
+    try:
+        wheelhouse.build(scratch / "wheelhouse", lock=use_lock)
+    except wheelhouse.WheelhouseError as exc:
+        raise SystemExit(f"cannot build the wheelhouse: {exc}") from None
+    return scratch / "wheelhouse"
+
+
+def make_venv(wheel: Path, scratch: Path, wheelhouse: Path) -> Path:
     venv = scratch / "venv"
     if run(["uv", "venv", "-q", "--python", sys.executable, str(venv)], scratch).returncode:
         raise SystemExit("cannot create a venv")
-    base = ["uv", "pip", "install", "-q", "--python", str(venv / "bin" / "python")]
-    offline = run([*base, "--offline", str(wheel)], scratch).returncode == 0
-    if not offline and run([*base, str(wheel)], scratch).returncode:
-        raise SystemExit("cannot install the wheel")
+    install = [
+        *("uv", "pip", "install", "-q", "--python", str(venv / "bin" / "python")),
+        *("--offline", "--no-index", "--find-links", str(wheelhouse), str(wheel)),
+    ]
+    if run(install, scratch).returncode:
+        raise SystemExit("cannot install the wheel from the wheelhouse")
     return venv
 
 
@@ -292,16 +317,18 @@ def main() -> int:
         print("scratch directory is inside the checkout", file=sys.stderr)
         return 2
     try:
+        wheels = make_wheelhouse(scratch)
         smoke = run(
             [str(HERE / "smoke_dist.sh"), str(wheel), str(sdist), str(fixtures / "quickstart.csv")],
             scratch,
+            extra_env={"PROVCHECK_WHEELHOUSE": str(wheels)},
         )
         print("\n".join("  | " + line for line in smoke.stdout.splitlines()[-12:]))
         f.check(
             smoke.returncode == 0,
             f"smoke of the exact wheel and, separately, the sdist (exit {smoke.returncode})",
         )
-        venv = make_venv(wheel, scratch)
+        venv = make_venv(wheel, scratch, wheels)
         check_installed(f, venv, scratch)
         check_rates(f, venv, scratch, spec)
         check_exit_matrix(f, venv, scratch)

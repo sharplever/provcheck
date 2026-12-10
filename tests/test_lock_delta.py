@@ -88,26 +88,42 @@ class Repo:
         ).stdout
 
     def commit(self, pyproject: str, lock: str) -> str:
-        (self.dir / "pyproject.toml").write_text(pyproject, encoding="utf-8")
-        (self.dir / "uv.lock").write_text(lock, encoding="utf-8")
+        # Bytes, not write_text: a text-mode write turns \n into \r\n on Windows, and then the
+        # digest below (of bytes) and the tool's (of bytes) would cover other text than the repo's.
+        (self.dir / "pyproject.toml").write_bytes(pyproject.encode("utf-8"))
+        (self.dir / "uv.lock").write_bytes(lock.encode("utf-8"))
         self.git("add", "pyproject.toml", "uv.lock")
         self.git("commit", "-q", "--allow-empty", "-m", "synthetic")
         return self.git("rev-parse", "HEAD").strip()
 
     def delta_digest(self) -> str:
-        diff = self.git("diff", self.base, "HEAD", "--", "uv.lock")
-        return hashlib.sha256(diff.encode()).hexdigest()
+        diff = subprocess.run(  # noqa: S603 - fixed argv
+            ["git", "-C", str(self.dir), "diff", self.base, "HEAD", "--", "uv.lock"],  # noqa: S607
+            env=self.env,
+            capture_output=True,
+            check=True,
+        ).stdout  # raw bytes, as the tool hashes them (text mode would fold \r\n)
+        return hashlib.sha256(diff).hexdigest()
 
     def run(self, reviewed: str | None) -> subprocess.CompletedProcess[str]:
         argv = [sys.executable, str(SCRIPT), "--repo", str(self.dir), "--base", self.base]
         if reviewed is not None:
             argv += ["--reviewed", reviewed]
+        # The tool's git sees the same configuration as the git that made the commits.
         return subprocess.run(  # noqa: S603 - fixed argv, this interpreter
-            argv, capture_output=True, text=True, check=False, timeout=60
+            argv, capture_output=True, text=True, check=False, timeout=60, env=self.env
         )
 
 
 ZEROS = "0" * 64
+
+
+def test_the_synthetic_repository_files_have_unix_line_endings(tmp_path: Path) -> None:
+    """The digest of the reviewed delta is of bytes: a CRLF write (Windows text mode) would make
+    it differ from what the tool computes from the same repository."""
+    repo = Repo(tmp_path)
+    for name in ("pyproject.toml", "uv.lock"):
+        assert b"\r" not in (repo.dir / name).read_bytes()
 
 
 def test_unchanged_tables_and_identical_lock_pass(tmp_path: Path) -> None:

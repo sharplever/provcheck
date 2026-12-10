@@ -629,10 +629,16 @@ def test_the_cron_wrapper_needs_a_state_dir_and_a_model(tmp_path: Path) -> None:
         assert done.returncode == 2 and "usage" in done.stderr
 
 
-@pytest.mark.skipif(shutil.which("shellcheck") is None, reason="shellcheck not installed")
+SHELLCHECK = os.environ.get("PROVCHECK_SHELLCHECK") or "shellcheck"
+
+
+@pytest.mark.skipif(
+    shutil.which(SHELLCHECK) is None,
+    reason="shellcheck is neither named by PROVCHECK_SHELLCHECK nor on PATH",
+)
 def test_the_cron_wrapper_passes_shellcheck() -> None:
     done = subprocess.run(  # noqa: S603 - fixed script
-        ["shellcheck", str(CRON)],  # noqa: S607 - shellcheck from PATH
+        [SHELLCHECK, str(CRON)],
         capture_output=True,
         text=True,
         check=False,

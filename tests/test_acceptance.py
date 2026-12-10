@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -12,18 +13,31 @@ import pytest
 
 from tests.fixtures.dists import ROOT, built, wheel_replace
 
-pytestmark = pytest.mark.slow
+pytestmark = [
+    pytest.mark.slow,
+    pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="ci/acceptance.py runs ci/smoke_dist.sh (bash) and a POSIX venv layout (bin/)",
+    ),
+]
 SCRIPT = ROOT / "ci" / "acceptance.py"
 FIXTURES = ROOT / "ci" / "acceptance_fixtures"
 
 
 def acceptance(
-    wheel: Path, sdist: Path, fixtures: Path | None = None
+    wheel: Path, sdist: Path, fixtures: Path | None = None, env: dict[str, str] | None = None
 ) -> subprocess.CompletedProcess[str]:
     argv = [sys.executable, str(SCRIPT), "--wheel", str(wheel), "--sdist", str(sdist)]
     if fixtures:
         argv += ["--fixtures", str(fixtures)]
-    return subprocess.run(argv, capture_output=True, text=True, check=False, timeout=1800)  # noqa: S603
+    return subprocess.run(  # noqa: S603
+        argv,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=1800,
+        env={**os.environ, **(env or {})},
+    )
 
 
 def test_acceptance_passes_on_the_built_pair() -> None:
@@ -33,6 +47,14 @@ def test_acceptance_passes_on_the_built_pair() -> None:
     assert "ACCEPTANCE PASSED" in done.stdout
     for line in ("detection 1.000", "false-flag 0.000", "ALL REFUSALS HELD"):
         assert line in done.stdout
+
+
+def test_acceptance_passes_with_an_empty_uv_cache(tmp_path: Path) -> None:
+    """Installs come from the wheelhouse: nothing may be read from uv's cache or an index."""
+    wheel, sdist = built()
+    done = acceptance(wheel, sdist, env={"UV_CACHE_DIR": str(tmp_path / "empty-cache")})
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "ACCEPTANCE PASSED" in done.stdout
 
 
 def test_acceptance_fails_on_threshold_miss(tmp_path: Path) -> None:

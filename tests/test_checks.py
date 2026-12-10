@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import time
 from pathlib import Path
@@ -18,6 +19,8 @@ from provcheck.checks import (
     classify,
     informational,
     reasoning_off,
+    schema_validate,
+    structured,
 )
 from provcheck.core.model import CallClass, CallRecord, Qualifier, ReasoningSetting, Verdict
 from provcheck.exitcodes import exit_code
@@ -686,6 +689,62 @@ def test_structured_content_too_deep_unmeasurable(mode: str) -> None:
     out = (so if mode == "json_mode" else ss)(content="[" * 100000)
     assert out.cls is CallClass.unmeasurable
     assert out.reason == "content too deep"
+
+
+def _nested(depth: int) -> str:
+    return "[" * depth + "]" * depth
+
+
+def _structured(mode: str, content: str) -> CallOutcome:
+    if mode == "json_mode":
+        return so(content=content)
+    return ss(content=content, schema_sent={"type": "array"})
+
+
+@pytest.mark.parametrize("mode", ["json_mode", "json_schema"])
+def test_structured_depth_just_over_the_limit_is_too_deep(mode: str) -> None:
+    out = _structured(mode, _nested(schema_validate.MAX_DEPTH + 1))
+    assert out.cls is CallClass.unmeasurable
+    assert out.reason == "content too deep"
+
+
+@pytest.mark.parametrize("mode", ["json_mode", "json_schema"])
+def test_structured_depth_at_the_limit_is_still_judged(mode: str) -> None:
+    assert _structured(mode, _nested(schema_validate.MAX_DEPTH)).cls is CallClass.honoured
+
+
+@pytest.mark.parametrize("mode", ["json_mode", "json_schema"])
+def test_structured_too_deep_does_not_depend_on_the_parser_raising(
+    mode: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Whether CPython raises RecursionError for deep input varies with version, build and stack
+    size; the classification must not. A parser that never raises must change nothing."""
+    monkeypatch.setattr(structured.json, "loads", lambda *args, **kwargs: [])
+    out = _structured(mode, "[" * 100000)
+    assert out.cls is CallClass.unmeasurable
+    assert out.reason == "content too deep"
+
+
+@pytest.mark.parametrize("mode", ["json_mode", "json_schema"])
+def test_structured_brackets_inside_strings_do_not_count(mode: str) -> None:
+    deep = "[" * (schema_validate.MAX_DEPTH * 2)
+    tail = 'quote " and backslash \\ '
+    out = _structured(mode, json.dumps([deep, {"k": deep + tail}]))
+    assert out.cls is CallClass.honoured
+
+
+def test_structured_escaped_backslash_ends_the_string() -> None:
+    """After an escaped backslash the next quote closes the string, so the brackets after it are
+    real nesting."""
+    content = r'["\\", ' + "[" * (schema_validate.MAX_DEPTH + 1)
+    out = so(content=content)
+    assert out.cls is CallClass.unmeasurable
+    assert out.reason == "content too deep"
+
+
+def test_structured_closing_brackets_lower_the_depth() -> None:
+    content = ("[" * 400 + "]" * 400) * 3
+    assert structured._nesting_exceeds(content, schema_validate.MAX_DEPTH) is False
 
 
 @pytest.mark.parametrize("content", ['{"a": 1}', "[1, 2]", '  {"a": [true, null]}\n'])

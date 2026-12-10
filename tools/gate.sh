@@ -47,7 +47,7 @@ ran=()
 NORMAL_ONLY=" uv-lock-unchanged "
 RELEASE_ONLY=" prepush-gate lock-delta frozen-sync workflow-audit ci-never-publishes build check-wheel-contents twine-check docs members acceptance clean-tree changelog-date "
 # The exact set a release run must have run (any other or missing step fails the run).
-RELEASE_SET=" pytest ruff format mypy public-scrub private-scrub prepush-gate codespell gitleaks lock-delta frozen-sync shellcheck workflow-audit ci-never-publishes build check-wheel-contents twine-check docs members acceptance clean-tree changelog-date "
+RELEASE_SET=" pytest pytest-3.14 pytest-3.15 ruff format mypy public-scrub private-scrub prepush-gate codespell gitleaks lock-delta frozen-sync shellcheck workflow-audit ci-never-publishes build check-wheel-contents twine-check docs members acceptance clean-tree changelog-date "
 wanted() { [ -z "${PROVCHECK_GATE_ONLY:-}" ] || [[ " $PROVCHECK_GATE_ONLY " == *" $1 "* ]]; }
 in_mode() {
   if [ "$release" -eq 1 ]; then [[ "$NORMAL_ONLY" != *" $1 "* ]]; else [[ "$RELEASE_ONLY" != *" $1 "* ]]; fi
@@ -92,6 +92,15 @@ shellcheck_scan() {
     return 1
   fi
   git ls-files -z '*.sh' | xargs -0 "$sc"
+}
+# The suite under another Python, in its own environment inside the gate's temporary directory
+# (the checkout's .venv is untouched), offline, warnings as errors, no coverage. The normal-mode
+# gate skips it when that Python is not installed; the release gate treats a skip as a failure.
+pytest_under() { # python version, e.g. 3.14
+  local v=$1
+  uv python find --offline "$v" > /dev/null 2>&1 || { echo "Python $v is not installed"; return 77; }
+  UV_PROJECT_ENVIRONMENT="$TMP/venv-$v" uv run --offline --python "$v" \
+    pytest -q -W error -p no:cacheprovider
 }
 gitleaks_scan() {
   command -v gitleaks > /dev/null || return 77
@@ -155,6 +164,8 @@ if [ "$release" -eq 1 ]; then # bind the log to the commit, tree, base and inter
   } >> "$OUT"
 fi
 step pytest uv run --offline pytest -q -W error --cov --cov-branch -p no:cacheprovider
+step pytest-3.14 pytest_under 3.14
+step pytest-3.15 pytest_under 3.15
 step ruff uv run --offline ruff check .
 step format uv run --offline ruff format --check .
 step mypy uv run --offline mypy src

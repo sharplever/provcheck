@@ -122,7 +122,10 @@ cp "$repo/.github/allowed_signers" "$TMP/meta/allowed_signers" || refuse "metada
   || refuse "metadata dump is empty"
 # The brand principal is the one address the export must hold; it is verified exactly above, so it is
 # masked (in the worktree copy of the signers file and in the metadata dump) while the private scrub runs.
-sed -i "s/${PRINCIPAL//./\\.}/PRINCIPAL/g" "$TMP"/meta/* "$repo/.github/allowed_signers" || refuse "masking"
+# `-i.bak` with the suffix attached is the one in-place form GNU and BSD sed both accept; the
+# backups are removed before any scan sees them.
+sed -i.bak "s/${PRINCIPAL//./\\.}/PRINCIPAL/g" "$TMP"/meta/* "$repo/.github/allowed_signers" || refuse "masking"
+rm -f "$TMP"/meta/*.bak "$repo/.github/allowed_signers.bak" || refuse "masking"
 for d in "$repo" "$TMP/meta"; do
   HOME=$ORIG_HOME "$PROVCHECK_PRIVATE_SCRUB" "$d" > "$TMP/scrub.out" 2>&1 || {
     echo "private scrub clean no ($(wc -l < "$TMP/scrub.out" | tr -d ' ') output lines)"

@@ -6,9 +6,9 @@ import hashlib
 import re
 from datetime import datetime
 from enum import StrEnum
-from typing import Final, Literal
+from typing import Annotated, Any, Final, Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, PlainSerializer, field_validator
 
 from provcheck.errors import InputError
 
@@ -26,6 +26,12 @@ _HASHED_ENCODING = re.compile(r"other:[0-9a-f]{12}\Z")
 Source = Literal["openrouter", "unknown"]
 # One value of an open per-call attribute map (`CallEvidence.attrs`, `CallRecord.probe_attrs`).
 Attr = int | float | bool | str | None
+
+# A number that is written as it was read: 8 stays `8` and 0.5 stays `0.5`. Pydantic before 2.8
+# wrote an integer held in a `float | int` field as `8.0`, so a result differed with the
+# installed release. The serializer returns the value unchanged and declares no type for it,
+# which leaves the field's JSON schema (the frozen contract) exactly as it was.
+Number = Annotated[float | int, PlainSerializer(lambda value: value, return_type=Any)]
 STATUS_OK: Final = "ok"
 STATUS_ERROR: Final = "error"
 

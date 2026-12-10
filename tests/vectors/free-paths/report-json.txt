@@ -2,7 +2,7 @@ exit 1
 --- stdout
 {
   "schema_version": "1.1.0",
-  "tool_version": "0.1.0",
+  "tool_version": "0.1.1",
   "command": "report",
   "completion": {
     "status": "complete",

@@ -2,25 +2,46 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from tests.fixtures.dists import ROOT, built, rewrite_wheel, sdist_without
 
-pytestmark = pytest.mark.slow
+pytestmark = [
+    pytest.mark.slow,
+    pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="ci/smoke_dist.sh is a bash script and installs into a POSIX venv layout (bin/)",
+    ),
+]
 SCRIPT = ROOT / "ci" / "smoke_dist.sh"
 
 
-def smoke(wheel: Path, sdist: Path) -> subprocess.CompletedProcess[str]:
+def smoke(
+    wheel: Path, sdist: Path, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(  # noqa: S603 - fixed argv
         [str(SCRIPT), str(wheel), str(sdist)],
         capture_output=True,
         text=True,
         check=False,
         timeout=900,
+        env={**os.environ, **(env or {})},
     )
+
+
+def test_smoke_passes_with_an_empty_uv_cache(tmp_path: Path) -> None:
+    """The dependencies come from the wheelhouse, not from uv's cache or an index: a cache that
+    holds nothing (what a fresh CI runner has before `uv sync --locked` fills it with wheels but
+    no index metadata) must not matter."""
+    wheel, sdist = built()
+    done = smoke(wheel, sdist, {"UV_CACHE_DIR": str(tmp_path / "empty-cache")})
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "ok  : wheel" in done.stdout and "ok  : sdist" in done.stdout
 
 
 def test_smoke_passes_on_the_built_pair() -> None:

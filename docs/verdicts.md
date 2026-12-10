@@ -132,7 +132,7 @@ Applies when `response_format` is `json_mode` or `json_schema`. An unrecorded fo
 - **Unmeasurable**, with its own label and never counted as a violation: JSON inside a code
   fence (`fenced-json`), and invalid JSON in an answer that stopped at the cap
   (`truncated-by-cap`). Also unmeasurable: no answer, content not captured, content nested
-  too deeply to parse.
+  more than 500 levels deep (counted by brackets outside strings, the same on every Python version).
 
 ### No verdict
 

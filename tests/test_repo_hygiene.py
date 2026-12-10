@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import re
 import tomllib
 from pathlib import Path
@@ -146,3 +147,96 @@ def test_the_private_reference_check_catches_what_it_should() -> None:
     for line in ("# VERIFY: V3, V14 (unit and wire type)", "def load(spec: str) -> None:"):
         text = _VERIFY_IDS.sub("", line)
         assert not _PRIVATE.search(text) and not _LABELS.search(text), line
+
+
+# ---- line endings and skip reasons (the Windows job) -----------------------------------------
+
+
+def _check_attr(path: str, attribute: str) -> str:
+    import subprocess
+
+    out = subprocess.run(  # noqa: S603 - fixed argv
+        ["git", "check-attr", attribute, "--", path],  # noqa: S607 - git from PATH, fixed argv
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    return out.rsplit(": ", 1)[1].strip()
+
+
+def test_text_files_are_lf_on_every_platform_and_csv_logs_are_left_alone() -> None:
+    """Digested files (uv.lock, the member lists) and bash scripts must not turn into CRLF on a
+    Windows checkout; the CSV logs, two of which carry CRLF on purpose, are never converted."""
+    assert (ROOT / ".gitattributes").is_file()
+    for path in ("uv.lock", "ci/smoke_dist.sh", "tools/gate.sh", "ci/expected_members/sdist.txt"):
+        assert _check_attr(path, "eol") == "lf", path
+        assert _check_attr(path, "text") != "unset", path
+    for path in ("ci/acceptance_fixtures/quickstart.csv", "tests/fixtures/logs/basic.csv"):
+        assert _check_attr(path, "text") == "unset", path
+    listed = (ROOT / "ci" / "export_paths.txt").read_text(encoding="utf-8").split("\n")
+    assert ".gitattributes" in listed
+
+
+def _skip_calls(tree: ast.AST) -> list[ast.Call]:
+    marks = {"skip", "skipif", "xfail"}
+    return [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr in marks
+        and "pytest" in ast.unparse(node.func)
+    ]
+
+
+def _skip_reason(call: ast.Call) -> str | None:
+    for keyword in call.keywords:
+        if keyword.arg == "reason":
+            return ast.unparse(keyword.value)
+    if call.func.attr == "skip" and call.args:  # type: ignore[attr-defined]
+        return ast.unparse(call.args[0])
+    return None
+
+
+# Why a test cannot run on Windows, as a word the reader can check against the test.
+_WINDOWS_CAUSES = ("POSIX", "bash", "Unix", "signal", "symlink", "venv layout")
+
+
+def test_every_skip_names_its_reason_and_a_windows_skip_names_the_cause() -> None:
+    """A skipped test must say why; one skipped for Windows must say what Windows lacks."""
+    problems = []
+    for path in sorted((ROOT / "tests").glob("test_*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for call in _skip_calls(tree):
+            reason = _skip_reason(call)
+            where = f"{path.name}:{call.lineno}"
+            if reason is None or len(reason.strip("'\"")) < 8:
+                problems.append(f"{where}: no reason")
+            elif "win32" in ast.unparse(call) and not any(w in reason for w in _WINDOWS_CAUSES):
+                problems.append(f"{where}: a Windows skip that does not say what is missing")
+    assert problems == []
+
+
+def test_the_skip_reason_check_catches_a_bare_skip_and_a_vague_windows_skip() -> None:
+    bare = ast.parse(
+        """
+import pytest
+
+@pytest.mark.skipif(True)
+def test_a(): pass
+"""
+    )
+    vague = ast.parse(
+        """
+import pytest, sys
+
+@pytest.mark.skipif(sys.platform == "win32", reason="not on Windows")
+def test_a(): pass
+"""
+    )
+    [call] = _skip_calls(bare)
+    assert _skip_reason(call) is None
+    [call] = _skip_calls(vague)
+    reason = _skip_reason(call)
+    assert reason is not None and not any(w in reason for w in _WINDOWS_CAUSES)
