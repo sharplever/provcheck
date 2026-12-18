@@ -200,6 +200,14 @@ recorded in the supplied logs, in the stated window").
 Beyond that, the tool judges only what your log records: it cannot see a parameter the log
 does not carry, and its results are only as accurate as the token counts that were reported.
 
+## How it is made
+
+provcheck has two AI co-authors, Claude (Anthropic) and Codex (OpenAI). Claude writes most of the code. Codex
+reviews it, and its corrections often go in word for word. A human maintainer decides what to build and takes
+responsibility for the project. Commits made with Claude after the 0.1.1 release end with a
+`Co-Authored-By: Claude` line. The 0.1.1 release and the commits before it were made the same way but do not
+carry it. provcheck is not affiliated with, endorsed by or sponsored by Anthropic or OpenAI.
+
 ## License
 
 MIT. See [LICENSE](https://github.com/sharplever/provcheck/blob/main/LICENSE).
